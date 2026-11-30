@@ -422,10 +422,9 @@
 
 % ------------------------------------------------- statutory declaration --
 % Wording: PO 6.4, glossary "Eidesstattliche Erklärung"; handwritten
-% signature required (PO § 24 (8)). Layout: Word template (dotted lines
-% of 5 cm, "Unterschrift" at 9.84 cm). Dated with the title page date.
-\newcommand\fhs@signatureline{%
-  \hbox to 5cm{\xleaders\hbox to 2.5pt{\hss.\hss}\hfill}}
+% signature required (PO § 24 (8)). Layout: "Datum" and "Unterschrift" (at
+% 9.84 cm) as in the Word template, without dotted lines (PO 2026-11-30);
+% dated with the title page date, indented 0.5 cm.
 \newcommand\makedeclaration{%
   \fhs@frontheading{Eidesstattliche Erklärung}%
   Hiermit erkläre ich an Eides statt, dass ich die vorliegende Bachelorarbeit
@@ -444,12 +443,10 @@
   \vspace{2\baselineskip}\vspace{6pt}%
   % The declaration is dated with the date of the title page (same source).
   {\fhs@font{11}{12.65}\noindent
-    \makebox[9.84cm][l]{\fhs@date}%
+    \makebox[9.84cm][l]{\hspace*{0.5cm}\fhs@date}%
     \ifx\fhs@signature\@empty\else
       \includegraphics[height=1.5cm, width=5cm, keepaspectratio]{\fhs@signature}%
     \fi\par
-    \vspace{4pt}\noindent
-    \makebox[9.84cm][l]{\fhs@signatureline}\fhs@signatureline\par
     \vspace{6pt}\noindent
     \makebox[9.84cm][l]{Datum}Unterschrift\par}%
 }

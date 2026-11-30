@@ -142,7 +142,13 @@ with tempfile.TemporaryDirectory() as tmp:
     p2 = " ".join(w[4] for w in pdftext_bbox(pdf, 2))
     r.check("statutory declaration with the PO wording",
             "Hiermit erkläre ich an Eides statt" in p2 and "durch künstliche" in p2)
+    p2w = pdftext_bbox(pdf, 2)
+    r.check("statutory declaration has no dotted lines (PO 2026-11-30)",
+            not any("....." in w[4] for w in p2w))
     title_date = re.search(r"Salzburg, am (\S+)", " ".join(w[4] for w in p1))
+    r.check("date on the declaration is indented 0.5 cm",
+            title_date is not None and any(w[4] == title_date.group(1) and near(w[0], 85.04 + 14.17, 0.6)
+                                           for w in p2w))
     r.check("statutory declaration carries the date of the title page",
             title_date is not None and title_date.group(1) in p2.split(),
             title_date.group(1) if title_date else "no date on the title page")

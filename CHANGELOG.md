@@ -12,6 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `landscapepage*`: landscape pages after the current page (`\afterpage`), so the running text
   fills the page first and no almost empty portrait page remains.
 
+### Changed
+- Statutory declaration without dotted lines for date and signature; the date is indented 0.5 cm.
+
 ## [0.1.0] - 2026-11-30
 
 ### Added
