@@ -102,14 +102,37 @@ else
   head -n 15 <<<"$gender_hits" | sed 's/^/     /'
 fi
 
-# 9. Page numbers in citations (LF 5.4.1: precise statements need the page
+# 9. Every table and figure is referred to in the text (Word template comments:
+#    "Im Fließtext muss ein Bezug zur Tabelle/Abbildung hergestellt werden").
+#    Labels of tables and figures start with tab: or fig:.
+src=$(cat chapters/*.tex appendix/*.tex | grep -v '^\s*%' || true)
+unref=()
+while IFS= read -r label; do
+  [[ -z "$label" ]] && continue
+  grep -qP "\\\\(?:[a-zA-Z]*ref)\\{$label\\}" <<<"$src" || unref+=("$label")
+done < <(grep -oP '\\label\{\K(?:tab|fig):[^}]+' <<<"$src" | sort -u)
+if (( ${#unref[@]} == 0 )); then
+  ok "Jede Tabelle und Abbildung wird im Text erwähnt"
+else
+  bad "Ohne Bezug im Text (Formatvorlage): ${unref[*]}"
+fi
+
+# 10. Font size in tables: 10 pt (Word template comment); a smaller \tablefont is a
+#     deviation: information only.
+small=$(cat chapters/*.tex appendix/*.tex | grep -v '^\s*%' | grep -oP '\\tablefont\[\K[0-9.]+(?=\])' \
+  | awk '$1 < 10' | sort -u | paste -sd' ' || true)
+if [[ -n "$small" ]]; then
+  echo "ℹ️  Tabellenschrift kleiner als 10 pt ($small pt): weicht von der Formatvorlage ab (10 pt)"
+fi
+
+# 11. Page numbers in citations (LF 5.4.1: precise statements need the page
 #    also for indirect quotations): information only.
 cites=$(grep -vh '^\s*%' chapters/*.tex | grep -oP '\\[A-Za-z]*cite[s]?\*?(\[[^]]*\]){0,2}\{' || true)
 cites_total=$(grep -c . <<<"$cites" || true)
 cites_page=$(grep -cP '\]\{$|\]\[[^]]*\]\{$' <<<"$cites" || true)
 echo "ℹ️  Zitate mit Seitenangabe: $cites_page von $cites_total (bei genauen Aussagen Seite angeben, LF 5.4.1)"
 
-# 10. AI documentation in the appendix (LF 2.2): information only
+# 12. AI documentation in the appendix (LF 2.2): information only
 prompts=$(cat appendix/*.tex | grep -c '^\s*\\aiprompt' || true)
 echo "ℹ️  KI-Dokumentation: $prompts Beispielprompt(s) im Anhang; je eingesetztem KI-Werkzeug einer (LF 2.2)"
 

@@ -2,7 +2,8 @@
 id: ADR-3
 type: Decision
 title: Bibliography with APA hanging indent, flush entries as an option
-status: erledigt
+status: verworfen
+superseded_by: ADR-5
 tags: [citation]
 created: 2026-11-30
 ---

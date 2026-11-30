@@ -26,20 +26,20 @@ for the Word template: **ask your formal reviewer whether a LaTeX version is acc
 | Abstract one page each in German and English, with keywords; separate PDF for upload | LF 5.1 | `abstractpage`, `abstract.tex`, warning if longer than one page |
 | Lists of figures and tables only if present, list of abbreviations | LF 5.1 | automatic, `acro` |
 | Figures and tables numbered through the whole thesis, captioned | LF 5.2.3 | `Tabelle 1: …` above, `Abbildung 1: …` below |
-| APA style, current version | LF 5.4.1 | `biblatex-apa` (APA 7), Austrian German, hanging indent |
+| APA style, current version | LF 5.4.1 | `biblatex-apa` (APA 7), Austrian German, hanging indent 0.5 cm |
 | One example prompt per AI tool: date, name, link, prompt, result | LF 2.2 | `\aiprompt` in the appendix |
 | 7,000–9,000 words of running text, ≥ 30 sources (empirical: ≥ 20), more than half journal articles, ≥ 10 sources in the results | LF 3.2.6, 4.3 | `scripts/check-thesis.sh` |
 | Gender-inclusive language (otherwise "Nicht genügend") | LF 2.4 | `scripts/check-thesis.sh` lists common ungendered forms |
 
 ## Layout
 
-Taken from the styles of the Word template: A4, margins left 3 cm, otherwise 2.5 cm; Arial 11 pt
+Taken from the styles and the comments of the Word template: A4, margins left 3 cm, otherwise 2.5 cm; Arial 11 pt
 (Arimo if Arial is not installed; same metrics), 1.5 lines, justified, no space between
 paragraphs; headings 14 pt bold / 14 pt / 10 pt, numbers without final period; no header, page
 number bottom right, front matter without visible page number; table caption above, figure
-caption below; title page with FH logo and claim; bibliography 10 pt with the APA hanging indent
-of 1.27 cm (class option `flatbib`: flush like the sample entries of the Word template); appendix
-with "A" in the footer and its own page numbers. All values are in the "Layout" block of
+caption below, both centred, font in tables 10 pt; title page with FH logo and claim;
+bibliography 10 pt with a hanging indent of 0.5 cm; abbreviations alphabetical; appendix with
+"A" in the footer and its own page numbers. All values are in the "Layout" block of
 `fhs-pth-thesis.cls`, each with its source. Decisions where the sources differ are recorded in
 [`backlog/`](backlog/README.md) (ADR-2, ADR-3).
 
@@ -57,8 +57,8 @@ scripts/check-thesis.sh      # checks scope, sources, abstracts, gendering
 
 On Overleaf, set the compiler to LuaLaTeX. `scripts/check-thesis.sh` needs a local build.
 
-1. Enter title, name, supervisor and date in `metadata.tex`. The date also dates the statutory
-   declaration. Optionally `\signature{assets/signature.png}` puts an image of your signature on
+1. Enter title, name, supervisor and submission date in `metadata.tex`. The date also dates the
+   statutory declaration. Optionally `\signature{assets/signature.png}` puts an image of your signature on
    it (for the PDF upload; the examination regulations require a handwritten signature, so sign
    the printed copies by hand).
 2. Write the chapters in `chapters/`, the abstracts in `frontmatter/`.
@@ -75,11 +75,13 @@ On Overleaf, set the compiler to LuaLaTeX. `scripts/check-thesis.sh` needs a loc
 | `\shortquote{…}` | direct quotation under 40 words |
 | `\begin{longquote}[\parencite[12]{key}] … \end{longquote}` | direct quotation over 40 words |
 | `\begin{landscapepage} … \end{landscapepage}` | landscape pages for wide tables (`longtable` may span pages) |
-| `\tablefont[8]` | smaller font and column gap for wide tables |
+| `\tablefont` | compact table: 10 pt single-spaced, column gap 3 pt (`\tablefont[9]` is smaller, but deviates from the Word template's 10 pt) |
 | `\tablenote{…}` | "Anmerkung." below a table, 9 pt |
+| `\tablerowsep` | 3 pt space after a table row, keeps rows with several lines apart |
 | `\aiprompt{date}{AI}{link}{prompt}{result}` | AI documentation in the appendix (LF 2.2) |
 
-A landscape page holds only its table; the rest of the last landscape page stays empty, the
+Refer to every table and figure in the text (`Abbildung~\ref{fig:…}`, labels start with `tab:`
+or `fig:`; checked by `scripts/check-thesis.sh`). A landscape page holds only its table; the rest of the last landscape page stays empty, the
 text continues on the next portrait page.
 
 Citations: `\parencite[12]{key}` gives "(Author, 2024, S. 12)", `\parencite[12--14]{key}`

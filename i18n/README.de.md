@@ -26,20 +26,19 @@ der Formalbegutachtung klären, ob eine LaTeX-Fassung akzeptiert wird.**
 | Zusammenfassung und Abstract je einseitig mit Schlüsselwörtern, gesondert als PDF | LF 5.1 | `abstractpage`, `abstract.tex`, Warnung bei mehr als einer Seite |
 | Abbildungs- und Tabellenverzeichnis nur wenn vorhanden, Abkürzungsverzeichnis | LF 5.1 | automatisch, `acro` |
 | Abbildungen und Tabellen durchgehend nummeriert und beschriftet | LF 5.2.3 | `Tabelle 1: …` oben, `Abbildung 1: …` unten |
-| APA in der aktuellen Version | LF 5.4.1 | `biblatex-apa` (APA 7), österreichisches Deutsch, hängender Einzug |
+| APA in der aktuellen Version | LF 5.4.1 | `biblatex-apa` (APA 7), österreichisches Deutsch, hängender Einzug 0,5 cm |
 | Je KI-Werkzeug ein Beispielprompt mit Datum, Name, Weblink, Prompt, Ergebnis | LF 2.2 | `\aiprompt` im Anhang |
 | 7.000–9.000 Wörter Fließtext, ≥ 30 Quellen (empirisch ≥ 20), mehr als die Hälfte Zeitschriftenartikel, ≥ 10 Quellen im Ergebnisteil | LF 3.2.6, 4.3 | `scripts/check-thesis.sh` |
 | Gleichstellungsorientierte Sprache (sonst „Nicht genügend“) | LF 2.4 | `scripts/check-thesis.sh` meldet häufige ungegenderte Formen |
 
 ## Layout
 
-Nach den Formatvorlagen der Word-Datei: A4, Rand links 3 cm, sonst 2,5 cm; Arial 11 pt (ohne
+Nach den Formatvorlagen und Kommentaren der Word-Datei: A4, Rand links 3 cm, sonst 2,5 cm; Arial 11 pt (ohne
 installiertes Arial die maßgleiche Arimo), 1,5-zeilig, Blocksatz, kein Abstand zwischen
 Absätzen; Überschriften 14 pt fett / 14 pt / 10 pt, Nummern ohne Schlusspunkt; keine Kopfzeile,
 Seitenzahl rechts unten, Vorspann ohne sichtbare Seitenzahl; Tabellentitel oben,
-Abbildungstitel unten; Titelblatt mit FH-Logo und Claim; Literaturverzeichnis 10 pt mit
-hängendem Einzug 1,27 cm nach APA (Klassenoption `flatbib`: bündig wie die Beispieleinträge der
-Word-Vorlage); Anhang mit „A“ in der Fußzeile und eigener Zählung. Alle Werte stehen mit Quelle
+Abbildungstitel unten, beide zentriert, Schrift in Tabellen 10 pt; Titelblatt mit FH-Logo und
+Claim; Literaturverzeichnis 10 pt mit hängendem Einzug 0,5 cm; Abkürzungen alphabetisch; Anhang mit „A“ in der Fußzeile und eigener Zählung. Alle Werte stehen mit Quelle
 im Block „Layout“ in `fhs-pth-thesis.cls`. Wo die Quellen voneinander abweichen, ist die
 Entscheidung im [Backlog](../backlog/README.md) festgehalten (ADR-2, ADR-3).
 
@@ -58,8 +57,8 @@ scripts/check-thesis.sh      # prüft Umfang, Quellen, Abstracts, Gendern
 Auf Overleaf als Compiler LuaLaTeX einstellen. `scripts/check-thesis.sh` braucht einen lokalen
 Build.
 
-1. Titel, Name, Betreuung und Datum in `metadata.tex` eintragen. Das Datum steht auch auf der
-   Eidesstattlichen Erklärung. Optional setzt `\signature{assets/signature.png}` ein Bild der
+1. Titel, Name, Betreuung und Abgabedatum in `metadata.tex` eintragen. Das Datum steht auch auf
+   der Eidesstattlichen Erklärung. Optional setzt `\signature{assets/signature.png}` ein Bild der
    Unterschrift darauf (für den PDF-Upload; die Prüfungsordnung verlangt eine eigenhändige
    Unterschrift, die gedruckten Exemplare also von Hand unterschreiben).
 2. Kapitel in `chapters/` schreiben, Zusammenfassung und Abstract in `frontmatter/`.
@@ -76,11 +75,13 @@ Build.
 | `\shortquote{…}` | direktes Zitat unter 40 Wörtern |
 | `\begin{longquote}[\parencite[12]{key}] … \end{longquote}` | direktes Zitat über 40 Wörter |
 | `\begin{landscapepage} … \end{landscapepage}` | Querformatseiten für breite Tabellen (`longtable` darf umbrechen) |
-| `\tablefont[8]` | kleinere Schrift und Spaltenabstand für breite Tabellen |
+| `\tablefont` | kompakte Tabelle: 10 pt einzeilig, Spaltenabstand 3 pt (`\tablefont[9]` ist kleiner, weicht aber von den 10 pt der Formatvorlage ab) |
 | `\tablenote{…}` | „Anmerkung.“ unter einer Tabelle, 9 pt |
+| `\tablerowsep` | 3 pt Abstand nach einer Tabellenzeile, hält mehrzeilige Zeilen auseinander |
 | `\aiprompt{Datum}{KI}{Link}{Prompt}{Ergebnis}` | KI-Dokumentation im Anhang (LF 2.2) |
 
-Eine Querformatseite trägt nur ihre Tabelle; der Rest der letzten Querseite bleibt leer, der Text
+Jede Tabelle und Abbildung im Text erwähnen (`Abbildung~\ref{fig:…}`, Labels beginnen mit `tab:`
+oder `fig:`; prüft `scripts/check-thesis.sh`). Eine Querformatseite trägt nur ihre Tabelle; der Rest der letzten Querseite bleibt leer, der Text
 geht auf der nächsten Hochformatseite weiter.
 
 Zitieren: `\parencite[12]{key}` ergibt „(Autor, 2024, S. 12)“, `\parencite[12--14]{key}`

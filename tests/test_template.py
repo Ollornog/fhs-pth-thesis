@@ -108,6 +108,20 @@ with tempfile.TemporaryDirectory() as tmp:
     r.check("body line pitch 18.95 pt = 1.5 lines at 11 pt (Word)",
             any(near(p, 18.95, 0.2) for p in pitches), str(pitches[:4]))
 
+    # \tablerowsep: rows of the example table are 17.25 pt (1.5 lines at 10 pt) + 3 pt apart
+    p7 = pdftext_bbox(pdf, 7)
+    row_a = [w[1] for w in p7 if w[4] == "Mustermann"]
+    row_b = [w[1] for w in p7 if w[4] == "Beispiel" and w[0] < 100]
+    gap = (row_b[-1] - row_a[0]) if row_a and row_b else 0
+    r.check("\\tablerowsep adds 3 pt between table rows", near(gap, 20.25, 0.6), f"{gap:.2f}")
+
+    # Bibliography: hanging indent 0.5 cm (Word template comment) = 14.17 pt
+    bib = pdftext_bbox(pdf, 10)
+    starts = sorted({round(w[0], 1) for w in bib if w[1] > 100 and w[1] < 780})
+    r.check("bibliography has a hanging indent of 0.5 cm (Word comment)",
+            len(starts) >= 2 and near(starts[0], 85.04, 1.0) and any(near(x, 85.04 + 14.17, 0.8) for x in starts),
+            str(starts[:4]))
+
     # Lists: "Abbildung 1: Title" (Word)
     lof = subprocess.run(["pdftotext", "-f", "9", "-l", "9", str(pdf), "-"],
                          capture_output=True, text=True).stdout
@@ -149,6 +163,21 @@ with tempfile.TemporaryDirectory() as tmp:
     chk = subprocess.run(["scripts/check-thesis.sh"], cwd=work, capture_output=True, text=True)
     r.check("an ungendered form fails the gender check", "❌ Gendern" in chk.stdout)
     chapter.write_text(original, encoding="utf-8")
+
+    # Every table and figure must be referred to in the text (Word comment)
+    results = work / "chapters" / "04-results.tex"
+    original = results.read_text(encoding="utf-8")
+    chk = subprocess.run(["scripts/check-thesis.sh"], cwd=work, capture_output=True, text=True)
+    r.check("all tables and figures of the template are referred to", "✅ Jede Tabelle" in chk.stdout)
+    results.write_text(original.replace("Tabelle~\\ref{tab:example}", "Tabelle"), encoding="utf-8")
+    chk = subprocess.run(["scripts/check-thesis.sh"], cwd=work, capture_output=True, text=True)
+    r.check("a table without reference in the text is reported", "❌ Ohne Bezug" in chk.stdout
+            and "tab:example" in chk.stdout)
+    results.write_text(original.replace("\\begin{tabularx}", "\\tablefont[8]\n  \\begin{tabularx}"),
+                       encoding="utf-8")
+    chk = subprocess.run(["scripts/check-thesis.sh"], cwd=work, capture_output=True, text=True)
+    r.check("a table font below 10 pt is reported as a deviation", "kleiner als 10 pt (8 pt)" in chk.stdout)
+    results.write_text(original, encoding="utf-8")
 
 def images_on_page(pdf: Path, page: int) -> int:
     out = subprocess.run(["pdfimages", "-list", "-f", str(page), "-l", str(page), str(pdf)],
