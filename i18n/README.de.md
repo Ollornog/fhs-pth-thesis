@@ -78,7 +78,8 @@ Build.
 | `\researchquestion{…}` | Forschungsfrage in der Einleitung, eingerückt |
 | `\shortquote{…}` | direktes Zitat unter 40 Wörtern |
 | `\begin{longquote}[\parencite[12]{key}] … \end{longquote}` | direktes Zitat über 40 Wörter |
-| `\begin{landscapepage} … \end{landscapepage}` | Querformatseiten für breite Tabellen (`longtable` darf umbrechen) |
+| `\begin{landscapepage} … \end{landscapepage}` | Querformatseiten für breite Tabellen (`longtable` darf umbrechen), beginnen genau hier |
+| `\begin{landscapepage*} … \end{landscapepage*}` | dasselbe nach der laufenden Seite: der Text füllt erst die Seite, keine fast leere Seite davor |
 | `\tablefont` | kompakte Tabelle: 10 pt einzeilig, Spaltenabstand 3 pt (`\tablefont[9]` ist kleiner, weicht aber von den 10 pt der Formatvorlage ab) |
 | `\tablenote{…}` | „Anmerkung.“ unter einer Tabelle, 9 pt |
 | `\tablerowsep` | 3 pt Abstand nach einer Tabellenzeile, hält mehrzeilige Zeilen auseinander |
@@ -86,7 +87,8 @@ Build.
 
 Jede Tabelle und Abbildung im Text erwähnen (`Abbildung~\ref{fig:…}`, Labels beginnen mit `tab:`
 oder `fig:`; prüft `scripts/check-thesis.sh`). Eine Querformatseite trägt nur ihre Tabelle; der Rest der letzten Querseite bleibt leer, der Text
-geht auf der nächsten Hochformatseite weiter.
+geht auf der nächsten Hochformatseite weiter. Hohe Abbildungen: `[!htb]` statt `[htbp]`, damit
+sie nicht allein auf einer Gleitseite landen.
 
 Zitieren: `\parencite[12]{key}` ergibt „(Autor, 2024, S. 12)“, `\parencite[12--14]{key}`
 „S. 12–14“. biblatex-apa setzt englische Titel in Satzschreibung: Eigennamen und Abkürzungen in

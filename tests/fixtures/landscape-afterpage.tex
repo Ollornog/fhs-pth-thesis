@@ -1,0 +1,13 @@
+% Fixture for tests/test_template.py: landscapepage* defers the landscape page,
+% the text after it ("Folgetext") still fills the first portrait page.
+\documentclass{fhs-pth-thesis}
+\begin{document}
+\mainmatter
+Vortext.
+
+\begin{landscapepage*}
+Querformatinhalt.
+\end{landscapepage*}
+
+Folgetext auf derselben Seite.
+\end{document}

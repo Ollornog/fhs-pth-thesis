@@ -16,7 +16,7 @@
 % License: MIT, see LICENSE.
 
 \NeedsTeXFormat{LaTeX2e}[2024/06/01]
-\ProvidesClass{fhs-pth-thesis}[2026/11/30 v0.1.0 Bachelor thesis, Physiotherapy, FH Salzburg (unofficial)]
+\ProvidesClass{fhs-pth-thesis}[2026/11/30 v0.2.0 Bachelor thesis, Physiotherapy, FH Salzburg (unofficial)]
 
 \RequirePackage{iftex}
 \RequireLuaTeX
@@ -52,6 +52,7 @@
 \RequirePackage{tabularx}
 \RequirePackage{longtable}
 \RequirePackage{multirow}
+\RequirePackage{afterpage}
 \RequirePackage{enumitem}
 \RequirePackage{caption}
 \RequirePackage{microtype}
@@ -273,6 +274,13 @@
   \global\vsize=\textheight
   \iffhs@inappendix\pagestyle{fhsappendix}\else\pagestyle{scrheadings}\fi
 }
+
+% landscapepage*: the same, but deferred with \afterpage: the running text
+% fills the current page first and the landscape pages follow it. Without
+% the star the text stops at the environment (\clearpage), which can leave
+% an almost empty portrait page before the landscape pages.
+\NewDocumentEnvironment{landscapepage*}{+b}{%
+  \afterpage{\begin{landscapepage}#1\end{landscapepage}}}{}
 
 % Quotations (Word "Direkte Zitate"):
 %   short (< 40 words): \shortquote{Text} -> „Text“ in italics;
