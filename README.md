@@ -78,7 +78,8 @@ On Overleaf, set the compiler to LuaLaTeX. `scripts/check-thesis.sh` needs a loc
 | `\researchquestion{…}` | research question in the introduction, indented |
 | `\shortquote{…}` | direct quotation under 40 words |
 | `\begin{longquote}[\parencite[12]{key}] … \end{longquote}` | direct quotation over 40 words |
-| `\begin{landscapepage} … \end{landscapepage}` | landscape pages for wide tables (`longtable` may span pages) |
+| `\begin{landscapepage} … \end{landscapepage}` | landscape pages for wide tables (`longtable` may span pages), starting right here |
+| `\begin{landscapepage*} … \end{landscapepage*}` | the same after the current page: the text fills the page first, no almost empty page before |
 | `\tablefont` | compact table: 10 pt single-spaced, column gap 3 pt (`\tablefont[9]` is smaller, but deviates from the Word template's 10 pt) |
 | `\tablenote{…}` | "Anmerkung." below a table, 9 pt |
 | `\tablerowsep` | 3 pt space after a table row, keeps rows with several lines apart |
@@ -86,7 +87,8 @@ On Overleaf, set the compiler to LuaLaTeX. `scripts/check-thesis.sh` needs a loc
 
 Refer to every table and figure in the text (`Abbildung~\ref{fig:…}`, labels start with `tab:`
 or `fig:`; checked by `scripts/check-thesis.sh`). A landscape page holds only its table; the rest of the last landscape page stays empty, the
-text continues on the next portrait page.
+text continues on the next portrait page. Tall figures: `[!htb]` instead of `[htbp]`, so that
+they do not stand alone on a float page.
 
 Citations: `\parencite[12]{key}` gives "(Author, 2024, S. 12)", `\parencite[12--14]{key}`
 "S. 12–14". biblatex-apa writes English titles in sentence case: protect proper nouns and

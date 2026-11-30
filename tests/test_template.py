@@ -200,6 +200,21 @@ with tempfile.TemporaryDirectory() as tmp:
             res.returncode == 0 and images_on_page(work / "build" / "thesis.pdf", 2) == 1,
             res.stdout[-300:])
 
+# landscapepage*: the landscape page follows the current page, the text fills it first
+with tempfile.TemporaryDirectory() as tmp:
+    work = Path(tmp)
+    shutil.copy2(ROOT / "fhs-pth-thesis.cls", work / "fhs-pth-thesis.cls")
+    shutil.copy2(FIXTURES / "landscape-afterpage.tex", work / "landscape-afterpage.tex")
+    res = subprocess.run(["latexmk", "-lualatex", "-interaction=nonstopmode", "-halt-on-error",
+                          "landscape-afterpage.tex"], cwd=work, capture_output=True, text=True)
+    lpdf = work / "landscape-afterpage.pdf"
+    ok_build = res.returncode == 0 and lpdf.exists()
+    first = " ".join(w[4] for w in pdftext_bbox(lpdf, 1)) if ok_build else ""
+    second_w = page_size(lpdf, 2)[0] if ok_build and page_count(lpdf) >= 2 else 0
+    r.check("landscapepage*: text after it stays on the first page, landscape page follows",
+            "Folgetext" in first and "Querformatinhalt" not in first and near(second_w, 841.89, 1),
+            first[:120])
+
 # Word count: fixture with a known number of counted words
 with tempfile.TemporaryDirectory() as tmp:
     work = Path(tmp)
