@@ -16,7 +16,7 @@
 % License: MIT, see LICENSE.
 
 \NeedsTeXFormat{LaTeX2e}[2024/06/01]
-\ProvidesClass{fhs-pth-thesis}[2026/11/30 v0.3.0 Bachelor thesis, Physiotherapy, FH Salzburg (unofficial)]
+\ProvidesClass{fhs-pth-thesis}[2026/11/30 v0.4.0 Bachelor thesis, Physiotherapy, FH Salzburg (unofficial)]
 
 \RequirePackage{iftex}
 \RequireLuaTeX
@@ -54,6 +54,7 @@
 \RequirePackage{multirow}
 \RequirePackage{afterpage}
 \RequirePackage{float}
+\RequirePackage{needspace}
 \RequirePackage{enumitem}
 \RequirePackage{caption}
 \RequirePackage{microtype}
@@ -95,6 +96,10 @@
 \linespread{1.3934}% 13.6 pt x 1.3934 = 18.95 pt
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt plus 1pt}
+% No single first or last line of a paragraph at a page break (PO 2026-11-30).
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
 
 % Page (Word): A4, left 3 cm, right/top/bottom 2.5 cm, footer 1.25 cm.
 \geometry{
@@ -179,8 +184,9 @@
   \DeclareTOCStyleEntry[beforeskip=6pt, indent=0pt, numwidth=\the\wd\z@,
     linefill=\TOCLineLeaderFill]{tocline}{table}%
 }
-\AfterTOCHead[lof]{\fhs@font{10}{17.25}}
-\AfterTOCHead[lot]{\fhs@font{10}{17.25}}
+% Entries of several lines are never split across pages (PO 2026-11-30).
+\AfterTOCHead[lof]{\fhs@font{10}{17.25}\interlinepenalty=10000\relax}
+\AfterTOCHead[lot]{\fhs@font{10}{17.25}\interlinepenalty=10000\relax}
 
 % Lists
 \setlist{itemsep=0pt, parsep=0pt, topsep=0pt, partopsep=0pt}
@@ -317,7 +323,8 @@
 % Bibliography (Word "Literaturverzeichnis"): 10 pt, single, ragged right,
 % one blank line between entries; hanging indent 0.5 cm (comment in the
 % Word template: "Absatz hängend mit einem Einzug von 0,5 cm").
-\AtBeginBibliography{\fhs@font{10}{11.5}\raggedright}
+% An entry is never split across pages (PO 2026-11-30).
+\AtBeginBibliography{\fhs@font{10}{11.5}\raggedright\interlinepenalty=10000\relax}
 \setlength{\bibitemsep}{11.5pt}
 \setlength{\bibhang}{0.5cm}
 \setcounter{biburlnumpenalty}{9000}
@@ -331,6 +338,7 @@
     \acroheading
     \acropreamble
     \par
+    \interlinepenalty = 10000 \relax
     \acronymsmapF
       {
         \noindent \acrowrite{short} : \nobreakspace \acrowrite{list} \par
@@ -433,7 +441,7 @@
 % Wording: PO 6.4, glossary "Eidesstattliche Erklärung"; handwritten
 % signature required (PO § 24 (8)). Layout: "Datum" and "Unterschrift" (at
 % 9.84 cm) as in the Word template, without dotted lines (PO 2026-11-30);
-% dated with the title page date, indented 0.5 cm.
+% dated with the title page date.
 \newcommand\makedeclaration{%
   \fhs@frontheading{Eidesstattliche Erklärung}%
   Hiermit erkläre ich an Eides statt, dass ich die vorliegende Bachelorarbeit
@@ -452,7 +460,7 @@
   \vspace{2\baselineskip}\vspace{6pt}%
   % The declaration is dated with the date of the title page (same source).
   {\fhs@font{11}{12.65}\noindent
-    \makebox[9.84cm][l]{\hspace*{0.5cm}\fhs@date}%
+    \makebox[9.84cm][l]{\fhs@date}%
     \ifx\fhs@signature\@empty\else
       \includegraphics[height=1.5cm, width=5cm, keepaspectratio]{\fhs@signature}%
     \fi\par
@@ -543,9 +551,9 @@
 }
 
 % -------------------------------------------------------------- back matter --
-% Lists of figures and tables only if present, then the list of
-% abbreviations, without page breaks between them; bibliography on a new
-% page; Arabic numbering continues (LF 5.1, Word template).
+% Lists of figures and tables only if present, kept together; list of
+% abbreviations and bibliography each on a new page; Arabic numbering
+% continues (LF 5.1, Word template, PO 2026-11-30).
 \newcommand*\fhs@totalfigures{0}
 \newcommand*\fhs@totaltables{0}
 \AtEndDocument{%
@@ -553,12 +561,27 @@
     \string\gdef\string\fhs@totalfigures{\the\value{figure}}^^J%
     \string\gdef\string\fhs@totaltables{\the\value{table}}}%
 }
+% A list that fits on one page is never split: if it does not fit on the rest
+% of the page, it moves to the next page as a whole (PO 2026-11-30). A longer
+% list starts on a new page.
+\newsavebox\fhs@listbox
+\newcommand\fhs@keeptogether[1]{%
+  \par
+  \setbox\fhs@listbox\vbox{#1}%
+  \ifdim\dimexpr\ht\fhs@listbox+\dp\fhs@listbox\relax<\textheight
+    \Needspace*{\dimexpr\ht\fhs@listbox+\dp\fhs@listbox\relax}%
+  \else
+    \clearpage
+  \fi
+  \unvbox\fhs@listbox\par}
 \providecommand\backmatter{}
 \renewcommand\backmatter{%
   \clearpage
   \directlua{fhs.counting = false}%
-  \ifnum\fhs@totalfigures>0 \listoffigures\fi
-  \ifnum\fhs@totaltables>0 \listoftables\fi
+  \ifnum\fhs@totalfigures>0 \fhs@keeptogether{\listoffigures}\fi
+  \ifnum\fhs@totaltables>0 \fhs@keeptogether{\listoftables}\fi
+  % The list of abbreviations always starts on a new page (PO 2026-11-30).
+  \clearpage
   \printacronyms
   \clearpage
   \printbibliography[heading=bibintoc, title={Literaturverzeichnis}]%

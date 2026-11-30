@@ -6,6 +6,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-11-30
+
+### Changed
+- The list of abbreviations starts on a new page; lists of figures and tables that fit on one
+  page move to the next page as a whole instead of being split.
+- No entry of the bibliography or of a list is split across pages; no single first or last line
+  of a paragraph at a page break.
+- The date on the statutory declaration starts at the text margin again.
+
 ## [0.3.0] - 2026-11-30
 
 ### Changed

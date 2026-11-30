@@ -1,0 +1,21 @@
+% Fixture for tests/test_template.py: the list of figures nearly fills a page,
+% so the list of tables does not fit below it and moves to the next page as a
+% whole; the list of abbreviations starts on a new page.
+\documentclass{fhs-pth-thesis}
+\DeclareAcronym{AB}{short = AB, long = Abkürzung}
+\begin{document}
+\mainmatter
+\ac{AB}.
+\newcount\fhscnt
+\fhscnt=0
+\loop\ifnum\fhscnt<28
+  \advance\fhscnt by 1
+  \begin{figure}\rule{1cm}{2mm}\caption{Abbildung Nummer \the\fhscnt}\end{figure}
+\repeat
+\fhscnt=0
+\loop\ifnum\fhscnt<6
+  \advance\fhscnt by 1
+  \begin{table}\caption{Tabelle Nummer \the\fhscnt}\begin{tabular}{l}x\\\end{tabular}\end{table}
+\repeat
+\backmatter
+\end{document}
