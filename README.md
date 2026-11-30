@@ -21,10 +21,9 @@ explains step by step how to write the thesis with this template, without prior 
 
 For writing in the browser; nothing to install, no programming knowledge needed.
 
-1. Download the template: on the [latest release](https://github.com/Ollornog/fhs-pth-thesis/releases/latest)
-   the file `fhs-pth-thesis-v….zip`.
-2. Create a free account at [overleaf.com](https://www.overleaf.com).
-3. In Overleaf: **New Project** → **Upload Project** → choose the ZIP.
+1. **[Download the template (ZIP)](https://github.com/Ollornog/fhs-pth-thesis/releases/latest/download/fhs-pth-thesis.zip)**: everything in one file, do not unpack it.
+2. **[Open Overleaf](https://www.overleaf.com/project)** and sign in (a free account is enough).
+3. **New Project** → **Upload Project** → choose the downloaded `fhs-pth-thesis.zip`.
 4. Top left **Menu** → **Compiler**: choose **LuaLaTeX**. Main document: `thesis.tex`.
 5. Click the green **Recompile** button. The PDF appears on the right.
 6. Enter your name, title and date in `metadata.tex`, write in `chapters/01-introduction.tex` and the
@@ -46,7 +45,7 @@ For the whole thesis; compiles without a time limit.
 1. Install a TeX distribution and the editor TeXstudio:
    Windows: [MiKTeX](https://miktex.org/download) · macOS: [MacTeX](https://www.tug.org/mactex/) ·
    Linux: TeX Live from the package manager; editor: [TeXstudio](https://www.texstudio.org/).
-2. Unpack the ZIP into a folder.
+2. [Download the template (ZIP)](https://github.com/Ollornog/fhs-pth-thesis/releases/latest/download/fhs-pth-thesis.zip) and unpack it into a folder.
 3. In TeXstudio: **Options** → **Configure TeXstudio** → **Build**: default compiler **LuaLaTeX**,
    default bibliography tool **Biber**.
 4. Open `thesis.tex`, press **F5**. MiKTeX asks once whether to install missing packages: confirm.

@@ -50,6 +50,8 @@ jobs:
             fhs-pth-thesis.cls thesis.tex abstract.tex metadata.tex abbreviations.tex references.bib \
             latexmkrc chapters frontmatter appendix assets figures scripts/check-thesis.sh LICENSE \
             README.md i18n/README.de.md CHEATSHEET.md i18n/CHEATSHEET.de.md
+          # Same ZIP under a fixed name: the README links to releases/latest/download/fhs-pth-thesis.zip
+          cp "dist/fhs-pth-thesis-$TAG.zip" dist/fhs-pth-thesis.zip
           cd dist && sha256sum * > SHA256SUMS
 
       - name: Publish release

@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - The release ZIP can be uploaded to Overleaf as it is: no folder inside, no output directory
   outside a clone of the repository; it contains the cheat sheet and an empty `figures/` folder.
+  It is also published as `fhs-pth-thesis.zip`, so the README links to the latest one directly.
 
 ## [0.4.0] - 2026-11-30
 
