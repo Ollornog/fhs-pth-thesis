@@ -6,6 +6,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-01
+
+First stable version: structure and design checked against a finished literature review of the
+programme.
+
+### Added
+- Example chapters and appendix modelled on a finished literature review: PRISMA figure, slim
+  table with notes and footnote letters, table split with `\continuedcaption`, own bar chart in
+  black and white, appendix with AI documentation, excluded full texts and landscape extraction
+  tables.
+- `L{width}` column type (left-aligned), `\continuedcaption`, `\prepost` for before-after values
+  that line up.
+- `tools/example_figures.py` (example figures), `templates/screening-protocol.xlsx`, submission
+  folder in the README; cheat sheet on designing tables, figures, text between floats and
+  citations without printed page numbers.
+- Contact for problems in the README and the cheat sheet.
+
+### Changed
+- The list of abbreviations shows every declared abbreviation (acro ignores uses inside floats);
+  `\ac` prints the short form in tables, figures and their list entries.
+- `scripts/check-thesis.sh` counts citations with a section as locator, too.
+
 ## [0.5.0] - 2026-12-01
 
 ### Added

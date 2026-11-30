@@ -127,12 +127,13 @@ if [[ -n "$small" ]]; then
   echo "ℹ️  Tabellenschrift kleiner als 10 pt ($small pt): weicht von der Formatvorlage ab (10 pt)"
 fi
 
-# 11. Page numbers in citations (LF 5.4.1: precise statements need the page
-#    also for indirect quotations): information only.
+# 11. Locators in citations (LF 5.4.1: precise statements need the page also for
+#     indirect quotations; without printed page numbers a section such as
+#     [Abschnitt „Results“]): information only.
 cites=$(grep -vh '^\s*%' chapters/*.tex | grep -oP '\\[A-Za-z]*cite[s]?\*?(\[[^]]*\]){0,2}\{' || true)
 cites_total=$(grep -c . <<<"$cites" || true)
 cites_page=$(grep -cP '\]\{$|\]\[[^]]*\]\{$' <<<"$cites" || true)
-echo "ℹ️  Zitate mit Seitenangabe: $cites_page von $cites_total (bei genauen Aussagen Seite angeben, LF 5.4.1)"
+echo "ℹ️  Zitate mit Fundstelle (Seite oder Abschnitt): $cites_page von $cites_total (bei genauen Aussagen angeben, LF 5.4.1; nur gedruckte Seitenzahlen)"
 
 # 12. AI documentation in the appendix (LF 2.2): information only
 prompts=$(cat appendix/*.tex | grep -c '^\s*\\aiprompt' || true)

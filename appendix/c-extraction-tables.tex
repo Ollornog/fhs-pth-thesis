@@ -1,0 +1,30 @@
+% Full extraction tables, wide, in landscape (Word template: landscape allowed
+% in the appendix). The heading goes inside the landscape page, before the
+% table; otherwise it stays alone on a portrait page.
+\begin{landscapepage}
+\section{Vollständige Extraktionstabellen}\label{app:extraction}
+
+Tabelle~\ref{tab:extraction} enthält alle extrahierten Daten.
+
+\tablefont
+\begin{longtable}{@{}L{3.6cm}
+    L{3.8cm}L{5.0cm}
+    L{5.0cm}L{4.8cm}@{}}
+  \caption{Vollständige Extraktion}\label{tab:extraction}\\
+  \toprule
+  \textbf{Studie} & \textbf{Stichprobe} & \textbf{Intervention} & \textbf{Kontrolle} & \textbf{Ergebnis}\\
+  \midrule
+  \endfirsthead
+  \caption[]{Vollständige Extraktion (Fortsetzung)}\\
+  \toprule
+  \textbf{Studie} & \textbf{Stichprobe} & \textbf{Intervention} & \textbf{Kontrolle} & \textbf{Ergebnis}\\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  \textcite{mustermann_2024} & Platzhaltertext & Platzhaltertext & Platzhaltertext & Platzhaltertext\\ \tablerowsep
+  \textcite{beispiel_2022} & Platzhaltertext & Platzhaltertext & Platzhaltertext & Platzhaltertext\\ \tablerowsep
+  \textcite{example_2025} & Platzhaltertext & Platzhaltertext & Platzhaltertext & Platzhaltertext\\
+\end{longtable}
+\tablenote{Platzhalter für eine Anmerkung zur Tabelle.}
+\end{landscapepage}

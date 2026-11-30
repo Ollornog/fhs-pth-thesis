@@ -16,7 +16,7 @@
 % License: MIT, see LICENSE.
 
 \NeedsTeXFormat{LaTeX2e}[2024/06/01]
-\ProvidesClass{fhs-pth-thesis}[2026/11/30 v0.5.0 Bachelor thesis, Physiotherapy, FH Salzburg (unofficial)]
+\ProvidesClass{fhs-pth-thesis}[2026/11/30 v1.0.0 Bachelor thesis, Physiotherapy, FH Salzburg (unofficial)]
 
 \RequirePackage{iftex}
 \RequireLuaTeX
@@ -185,8 +185,8 @@
     linefill=\TOCLineLeaderFill]{tocline}{table}%
 }
 % Entries of several lines are never split across pages (PO 2026-11-30).
-\AfterTOCHead[lof]{\fhs@font{10}{17.25}\interlinepenalty=10000\relax}
-\AfterTOCHead[lot]{\fhs@font{10}{17.25}\interlinepenalty=10000\relax}
+\AfterTOCHead[lof]{\fhs@font{10}{17.25}\interlinepenalty=10000\relax\let\ac\acs\let\acp\acsp}
+\AfterTOCHead[lot]{\fhs@font{10}{17.25}\interlinepenalty=10000\relax\let\ac\acs\let\acp\acsp}
 
 % Lists
 \setlist{itemsep=0pt, parsep=0pt, topsep=0pt, partopsep=0pt}
@@ -213,6 +213,10 @@
 \captionsetup[figure]{position=below}
 \captionsetup[table]{position=above}
 \newif\iffhs@tablefont
+% In tables and figures \ac prints the short form; explain it in \tablenote
+% (acro switches off the first-use logic inside floats anyway).
+\AddToHook{begindocument}{\g@addto@macro\@floatboxreset{\let\ac\acs\let\acp\acsp}}
+
 % Word template comments: tables and figures centred on the page, font in
 % tables 10 pt. LaTeX resets the font at the start of every float
 % (\@floatboxreset), so the table font is set there, after the reset.
@@ -221,6 +225,10 @@
   \centering
   \ifx\@captype\fhs@tabletype\fhs@font{10}{17.25}\fi}
 \AddToHook{env/longtable/begin}{\iffhs@tablefont\else\fhs@font{10}{17.25}\fi}
+
+% Column type L{<width>}: fixed width, left-aligned, line breaks without
+% stretched spaces (narrow table cells look odd when justified).
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 
 % Compact tables: \tablefont[<size>] sets single line spacing and a column gap
 % of 3 pt; default 10 pt as required by the Word template ("Schriftgröße in
@@ -242,6 +250,18 @@
 % \tablerowsep after a row (booktabs \addlinespace, 3 pt). Neither the guideline
 % nor the Word template regulate this; it is a readability aid.
 \newcommand*\tablerowsep{\addlinespace[3pt]}
+
+% Table split across pages at a boundary in the content: the second part is a
+% new table float with \continuedcaption{<same title>}: same number, title with
+% "(Fortsetzung)", no second entry in the list of tables. Put \tablenote only
+% below the last part.
+\NewDocumentCommand\continuedcaption{m}{\ContinuedFloat\caption[]{#1 (Fortsetzung)}}
+
+% Before-after values that line up in a table column (at least 4.1 cm at 10 pt):
+% \prepost{412}{516}{s}[+25] gives "412 → 516 s (+25 %)", numbers right-aligned.
+\NewDocumentCommand\prepost{m m m o}{%
+  \makebox[0.78cm][r]{#1}\,\textrightarrow\,\makebox[0.78cm][r]{#2}\,%
+  \makebox[0.42cm][l]{#3}\IfValueT{#4}{\makebox[1.55cm][r]{(#4\,\%)}}}
 
 % Note below a table, 9 pt: \tablenote{Text} prints "Anmerkung. Text".
 \NewDocumentCommand\tablenote{+m}{%
@@ -351,7 +371,10 @@
   list/template=fhscolon,
   list/heading=addchap,
   list/name=Abkürzungsverzeichnis,
-  list/display=used,
+  % The list shows every abbreviation declared in abbreviations.tex: acro does not
+  % record uses inside tables and figures (floats may move), so "used only" would
+  % drop abbreviations that occur only in tables.
+  list/display=all,
   list/sort=true,          % alphabetical (Word template comment)
 }
 

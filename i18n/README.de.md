@@ -38,6 +38,9 @@ Overleaf-Lizenz hat, oder auf dem eigenen Rechner weiterarbeiten (nächster Absc
 
 Die Wortzahl steht in Overleaf unter **Logs and output files**: nach `words of running text` suchen.
 
+**Probleme oder Fragen?** Schreib an [www@ollornog.de](mailto:www@ollornog.de) oder lege ein
+[Issue](https://github.com/Ollornog/fhs-pth-thesis/issues) an.
+
 ## Auf dem eigenen Rechner
 
 Für die ganze Arbeit; kompiliert ohne Zeitlimit.
@@ -123,6 +126,9 @@ Build.
 | `\tablefont` | kompakte Tabelle: 10 pt einzeilig, Spaltenabstand 3 pt (`\tablefont[9]` ist kleiner, weicht aber von den 10 pt der Formatvorlage ab) |
 | `\tablenote{…}` | „Anmerkung.“ unter einer Tabelle, 9 pt |
 | `\tablerowsep` | 3 pt Abstand nach einer Tabellenzeile, hält mehrzeilige Zeilen auseinander |
+| `L{3cm}` | Tabellenspalte mit fester Breite, linksbündig |
+| `\continuedcaption{…}` | zweiter Teil einer geteilten Tabelle: gleiche Nummer, „(Fortsetzung)“, kein zweiter Verzeichniseintrag |
+| `\prepost{412}{516}{s}[+25]` | Vorher-Nachher-Werte, die in einer Spalte fluchten: 412 → 516 s (+25 %) |
 | `\aiprompt{Datum}{KI}{Link}{Prompt}{Ergebnis}` | KI-Dokumentation im Anhang (LF 2.2) |
 
 Jede Tabelle und Abbildung im Text erwähnen (`Abbildung~\ref{fig:…}`, Labels beginnen mit `tab:`
@@ -140,6 +146,23 @@ Extraktionstabelle gehört in den Anhang, dort bei Bedarf im Querformat.
 Zitieren: `\parencite[12]{key}` ergibt „(Autor, 2024, S. 12)“, `\parencite[12--14]{key}`
 „S. 12–14“. biblatex-apa setzt englische Titel in Satzschreibung: Eigennamen und Abkürzungen in
 der .bib-Datei in Klammern schützen, z. B. `title = {Heat training before the {Tour de France}}`.
+
+### Begleitmaterial und Abgabe
+
+- `templates/screening-protocol.xlsx`: leeres Screening-Protokoll für eine Literaturarbeit (Suche,
+  Zahlen für das PRISMA-Diagramm, Screening nach Titel und Abstract, Volltexte).
+- `tools/example_figures.py`: zeichnet die Beispielabbildungen (Balkendiagramm, PRISMA 2020) in
+  Schwarz-Weiß, 15,5 cm breit, Arial 10 pt; Vorbild für eigene Abbildungen (Python mit Pillow).
+- Ein aufgeräumter Abgabeordner:
+
+```text
+Abgabe/
+├── Bachelorarbeit_<Nachname>.pdf        Arbeit (FHSYS, Turnitin, zwei gedruckte Exemplare)
+├── Abstract_<Nachname>.pdf              Zusammenfassung/Abstract, gesondert hochladen (LF 5.1)
+├── Beiblatt_Zitierung_<Nachname>.pdf    Beiblatt zur Zitierung (Moodle, Fachbetreuung; LF 4.2.8)
+├── Screening-Protokoll.xlsx             nur bei Literaturarbeiten
+└── Quellen/                             Volltexte, nach dem Kurzbeleg benannt
+```
 
 ### Wortzählung
 

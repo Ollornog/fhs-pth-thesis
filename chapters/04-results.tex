@@ -2,38 +2,97 @@
 % LF 4.2.4: results of the literature search that answer the research
 % question; make the quality of the included literature visible.
 % Literature review: at least 10 sources must be used directly in this
-% chapter (LF 4.3); scripts/check-thesis.sh counts them (citations in tables of
-% this file count, too).
+% chapter (LF 4.3); scripts/check-thesis.sh counts them (citations in tables
+% of this file count, too).
 % Empirical thesis: results of assessments, interviews, measurements and
 % statistics.
-% Figures and tables: self-explanatory, captioned, numbered through the
-% whole thesis, described in the text directly before or after them
-% (LF 5.2.3, Word template). Table caption above, figure caption below.
-% Own figures: "(eigene Darstellung)"; adapted: "in Anlehnung an ...".
+%
+% Tables and figures (Word template comments, LF 5.2.3):
+% - refer to each one in the text, before or after it; a paragraph before and
+%   after it (they stand exactly where they are in the source, placement H);
+% - text between two floats, otherwise half-empty pages remain;
+% - tables in the main text slim (4-5 columns, fixed widths, short cells),
+%   the full extraction tables in the appendix in landscape;
+% - several lines in a row only on purpose (\newline), in all affected cells;
+% - abbreviations of a table explained in \tablenote, footnotes as superscript
+%   letters; a long table split at a boundary in the content with
+%   \continuedcaption, \tablenote only below the last part;
+% - own figures: 15.5 cm wide, Arial 10 pt, black and white with hatching or
+%   marker shapes instead of colour; caption "(eigene Darstellung)". Model:
+%   tools/example_figures.py.
 
-Platzhaltertext. Tabelle~\ref{tab:example} fasst die eingeschlossenen
-Studien zusammen.
-
-\begin{table}
-  \caption{Übersicht der eingeschlossenen Studien}
-  \label{tab:example}
-  \begin{tabularx}{\textwidth}{@{}lXl@{}}
-    \toprule
-    \textbf{Studie} & \textbf{Intervention} & \textbf{Design}\\
-    \midrule
-    \textcite{mustermann_2024} & Platzhaltertext & \ac{RCT}\\ \tablerowsep
-    \textcite{beispiel_2022} & Platzhaltertext & Fachbuch\\
-    \bottomrule
-  \end{tabularx}
-  \tablenote{Platzhalter für eine Anmerkung zur Tabelle.}
-\end{table}
-
-Abbildung~\ref{fig:example} zeigt Platzhaltertext.
+\section{Studienauswahl}
+Platzhaltertext zur Literaturrecherche. Abbildung~\ref{fig:prisma} zeigt den Ablauf der
+Studienauswahl nach PRISMA 2020 \parencite{mustermann_2024}.
 
 \begin{figure}
-  \centering
-  \fbox{\parbox[c][4cm][c]{0.6\textwidth}{\centering Platzhalter-Abbildung\\
-    \footnotesize\texttt{\textbackslash includegraphics\{figures/datei\}}}}
-  \caption{Beispielabbildung (in Anlehnung an \textcite{mustermann_2024})}
-  \label{fig:example}
+  \includegraphics[width=0.85\textwidth]{figures/prisma.png}
+  \caption{Studienauswahl nach PRISMA 2020 (eigene Darstellung in Anlehnung an \textcite{mustermann_2024})}
+  \label{fig:prisma}
 \end{figure}
+
+Platzhaltertext zu den eingeschlossenen Studien.
+
+\section{Studienmerkmale}
+Tabelle~\ref{tab:characteristics} fasst die Merkmale der eingeschlossenen Studien zusammen.
+
+\begin{table}
+  \caption{Merkmale der eingeschlossenen Studien}
+  \label{tab:characteristics}
+  \tablefont
+  % L{width}: left-aligned column; widths + column gaps = 15.5 cm (text width)
+  \begin{tabular}{@{}L{3.0cm}L{3.4cm}L{4.2cm}L{4.2cm}@{}}
+    \toprule
+    \textbf{Studie} & \textbf{Stichprobe} & \textbf{Intervention} & \textbf{Ergebnis}\\
+    \midrule
+    \textcite{mustermann_2024} & 24 Personen & Heimübungen, 6 Wochen & Verbesserung\textsuperscript{a}\\ \tablerowsep
+    \textcite{beispiel_2022} & 40 Personen & Gerätetraining\newline 3-mal pro Woche & kein Unterschied\newline zur Kontrolle\\ \tablerowsep
+    \textcite{example_2025} & 18 Personen & \ac{RCT}, 4 Wochen & Verbesserung\\
+    \bottomrule
+  \end{tabular}
+  \tablenote{RCT = randomisierte kontrollierte Studie. \textsuperscript{a} Platzhalter für eine Fußnote zur Zelle.}
+\end{table}
+
+Platzhaltertext zur Tabelle: Was fällt auf, was ist besonders?
+
+\section{Ergebnisse der Studien}
+Die Ergebnisse stehen in Tabelle~\ref{tab:outcomes}. Ist eine Tabelle zu lang für eine Seite, wird
+sie an einer inhaltlichen Grenze geteilt; der zweite Teil trägt denselben Titel mit dem Zusatz
+„(Fortsetzung)“.
+
+\begin{table}
+  \caption{Ergebnisse der Studien}
+  \label{tab:outcomes}
+  \tablefont
+  \begin{tabular}{@{}L{4.0cm}L{5.4cm}L{5.4cm}@{}}
+    \toprule
+    \textbf{Studie} & \textbf{Messung} & \textbf{Ergebnis}\\
+    \midrule
+    \textcite{mustermann_2024} & Zeitfahren & \prepost{412}{516}{s}[+25]\\ \tablerowsep
+    \textcite{beispiel_2022} & Maximalleistung & \prepost{38}{41}{W}[+8]\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}
+  \continuedcaption{Ergebnisse der Studien}
+  \tablefont
+  \begin{tabular}{@{}L{4.0cm}L{5.4cm}L{5.4cm}@{}}
+    \toprule
+    \textbf{Studie} & \textbf{Messung} & \textbf{Ergebnis}\\
+    \midrule
+    \textcite{example_2025} & Platzhaltertext & Platzhaltertext\\
+    \bottomrule
+  \end{tabular}
+  \tablenote{Platzhalter für eine Anmerkung; sie steht nur unter dem letzten Teil.}
+\end{table}
+
+Platzhaltertext. Abbildung~\ref{fig:duration} stellt die Dauer der Interventionen dar.
+
+\begin{figure}
+  \includegraphics[width=\textwidth]{figures/example-bars.png}
+  \caption{Dauer der Intervention je Studie (eigene Darstellung, Werte aus Tabelle~\ref{tab:characteristics})}
+  \label{fig:duration}
+\end{figure}
+
+Platzhaltertext zur Abbildung.
