@@ -45,9 +45,13 @@ jobs:
           mkdir -p dist
           cp build/thesis.pdf "dist/fhs-pth-thesis-$TAG-example.pdf"
           cp build/abstract.pdf "dist/fhs-pth-thesis-$TAG-abstract.pdf"
-          git archive --format=zip --prefix="fhs-pth-thesis-$TAG/" -o "dist/fhs-pth-thesis-$TAG.zip" HEAD \
+          # No folder inside the ZIP: Overleaf ("Upload Project") expects thesis.tex at the top.
+          git archive --format=zip -o "dist/fhs-pth-thesis-$TAG.zip" HEAD \
             fhs-pth-thesis.cls thesis.tex abstract.tex metadata.tex abbreviations.tex references.bib \
-            latexmkrc chapters frontmatter appendix assets scripts/check-thesis.sh LICENSE README.md i18n/README.de.md
+            latexmkrc chapters frontmatter appendix assets figures scripts/check-thesis.sh LICENSE \
+            README.md i18n/README.de.md CHEATSHEET.md i18n/CHEATSHEET.de.md
+          # Same ZIP under a fixed name: the README links to releases/latest/download/fhs-pth-thesis.zip
+          cp "dist/fhs-pth-thesis-$TAG.zip" dist/fhs-pth-thesis.zip
           cd dist && sha256sum * > SHA256SUMS
 
       - name: Publish release

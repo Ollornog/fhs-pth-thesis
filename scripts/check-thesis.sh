@@ -8,7 +8,9 @@
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
-BUILD=build
+# Output directory: build/ in a clone of the repository, otherwise next to thesis.tex.
+BUILD=.
+[[ -f build/thesis.aux ]] && BUILD=build
 TYPE=literature
 if [[ "${1:-}" == "--empirical" ]] || grep -qE '^\\documentclass\[[^]]*empirical' thesis.tex; then
   TYPE=empirical
