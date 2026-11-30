@@ -87,8 +87,13 @@ On Overleaf, set the compiler to LuaLaTeX. `scripts/check-thesis.sh` needs a loc
 
 Refer to every table and figure in the text (`Abbildung~\ref{fig:…}`, labels start with `tab:`
 or `fig:`; checked by `scripts/check-thesis.sh`). A landscape page holds only its table; the rest of the last landscape page stays empty, the
-text continues on the next portrait page. Tall figures: `[!htb]` instead of `[htbp]`, so that
-they do not stand alone on a float page.
+text continues on the next portrait page.
+
+Tables and figures stand exactly where they are in the source, between two paragraphs, as the
+Word template asks (placement `H` is the default; the price is some space at the bottom of a
+page before a tall figure). `\begin{figure}[htbp]` lets a single float move. Wide tables read
+better split into several narrow ones with short cells; the full extraction table goes to the
+appendix, in landscape if needed.
 
 Citations: `\parencite[12]{key}` gives "(Author, 2024, S. 12)", `\parencite[12--14]{key}`
 "S. 12–14". biblatex-apa writes English titles in sentence case: protect proper nouns and

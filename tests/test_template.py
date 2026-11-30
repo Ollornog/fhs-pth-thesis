@@ -221,6 +221,19 @@ with tempfile.TemporaryDirectory() as tmp:
             "Folgetext" in first and "Querformatinhalt" not in first and near(second_w, 841.89, 1),
             first[:120])
 
+# Float placement: between the paragraphs (Word template comments)
+with tempfile.TemporaryDirectory() as tmp:
+    work = Path(tmp)
+    shutil.copy2(ROOT / "fhs-pth-thesis.cls", work / "fhs-pth-thesis.cls")
+    shutil.copy2(FIXTURES / "float-here.tex", work / "float-here.tex")
+    res = subprocess.run(["latexmk", "-lualatex", "-interaction=nonstopmode", "-halt-on-error",
+                          "float-here.tex"], cwd=work, capture_output=True, text=True)
+    words = pdftext_bbox(work / "float-here.pdf", 1) if res.returncode == 0 else []
+    ys = {w[4]: w[1] for w in words}
+    r.check("a figure stands between the paragraphs around it",
+            all(k in ys for k in ("Vorabsatz.", "Abbildungstitel", "Nachabsatz."))
+            and ys["Vorabsatz."] < ys["Abbildungstitel"] < ys["Nachabsatz."], str(ys)[:150])
+
 # Word count: fixture with a known number of counted words
 with tempfile.TemporaryDirectory() as tmp:
     work = Path(tmp)

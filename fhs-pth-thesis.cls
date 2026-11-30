@@ -16,7 +16,7 @@
 % License: MIT, see LICENSE.
 
 \NeedsTeXFormat{LaTeX2e}[2024/06/01]
-\ProvidesClass{fhs-pth-thesis}[2026/11/30 v0.2.0 Bachelor thesis, Physiotherapy, FH Salzburg (unofficial)]
+\ProvidesClass{fhs-pth-thesis}[2026/11/30 v0.3.0 Bachelor thesis, Physiotherapy, FH Salzburg (unofficial)]
 
 \RequirePackage{iftex}
 \RequireLuaTeX
@@ -53,6 +53,7 @@
 \RequirePackage{longtable}
 \RequirePackage{multirow}
 \RequirePackage{afterpage}
+\RequirePackage{float}
 \RequirePackage{enumitem}
 \RequirePackage{caption}
 \RequirePackage{microtype}
@@ -190,6 +191,14 @@
 % Word "Beschriftung": 10 pt, single, left, "Abbildung 1: Text";
 % table caption above the table, figure caption below the figure.
 % Table contents: 10 pt, 1.5 lines.
+% Placement: exactly here, between two paragraphs (Word template comments:
+% "Bevor Tabellen/Abbildungen eingefügt werden, einen Absatz im Fließtext
+% setzen ... Nach Tabellen/Abbildungen einen Absatz setzen"). A float with
+% [htbp] can end up at the top of the page above the end of a paragraph.
+% Price: a tall figure may leave space at the bottom of the page. An explicit
+% placement such as [htbp] still lets a float move.
+\floatplacement{figure}{H}
+\floatplacement{table}{H}
 \counterwithout{figure}{chapter}
 \counterwithout{table}{chapter}
 \DeclareCaptionFont{fhs}{\fhs@nocounthere\fhs@font{10}{11.5}}
