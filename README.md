@@ -1,0 +1,106 @@
+<p align="center"><img src="docs/logo.png" alt="fhs-pth-thesis" width="250" height="250"></p>
+
+<h1 align="center">fhs-pth-thesis</h1>
+
+<p align="center"><b>English</b> · <a href="i18n/README.de.md">Deutsch</a></p>
+
+<p align="right"><a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a></p>
+
+Unofficial LaTeX template for the bachelor thesis in the Physiotherapy programme
+(Studiengang Physiotherapie) at Salzburg University of Applied Sciences (FH Salzburg).
+
+It rebuilds the official FH Word template ("Formatvorlage", Moodle course) and implements the
+requirements of the programme guideline *Leitfaden zur Erstellung von Bachelorarbeiten,
+Version 5.0 (31 August 2026)* and the *Prüfungsordnung 6.4 (1 July 2026)*. The guideline asks
+for the Word template: **ask your formal reviewer whether a LaTeX version is accepted.**
+
+## What is implemented
+
+| Requirement | Source | Implementation |
+|---|---|---|
+| Order: title page, statutory declaration, abstracts DE/EN, contents, chapters, lists, bibliography, appendix | LF 5.1 | `thesis.tex` |
+| Page numbers: Roman from I on the title page, Arabic from 1 at the introduction, appendix numbered separately | LF 5.1, 4.2.7 | class; appendix from 1 with "A" in the footer |
+| Contents max. 3 levels, headings max. 4 levels | LF 5.1, 5.3.1 | `tocdepth`, `secnumdepth` |
+| Chapters: introduction, methods, background, results, discussion (ends with recommendations for practice), conclusion | LF 4.2, formal review sheet | `chapters/` |
+| Statutory declaration in the wording of the examination regulations, handwritten signature | PO § 24 (8), glossary | `\makedeclaration` |
+| Abstract one page each in German and English, with keywords; separate PDF for upload | LF 5.1 | `abstractpage`, `abstract.tex`, warning if longer than one page |
+| Lists of figures and tables only if present, list of abbreviations | LF 5.1 | automatic, `acro` |
+| Figures and tables numbered through the whole thesis, captioned | LF 5.2.3 | `Tabelle 1: …` above, `Abbildung 1: …` below |
+| APA style, current version | LF 5.4.1 | `biblatex-apa` (APA 7), Austrian German, hanging indent |
+| One example prompt per AI tool: date, name, link, prompt, result | LF 2.2 | `\aiprompt` in the appendix |
+| 7,000–9,000 words of running text, ≥ 30 sources (empirical: ≥ 20), more than half journal articles, ≥ 10 sources in the results | LF 3.2.6, 4.3 | `scripts/check-thesis.sh` |
+| Gender-inclusive language (otherwise "Nicht genügend") | LF 2.4 | `scripts/check-thesis.sh` lists common ungendered forms |
+
+## Layout
+
+Taken from the styles of the Word template: A4, margins left 3 cm, otherwise 2.5 cm; Arial 11 pt
+(Arimo if Arial is not installed; same metrics), 1.5 lines, justified, no space between
+paragraphs; headings 14 pt bold / 14 pt / 10 pt, numbers without final period; no header, page
+number bottom right, front matter without visible page number; table caption above, figure
+caption below; title page with FH logo and claim; bibliography 10 pt with the APA hanging indent
+of 1.27 cm (class option `flatbib`: flush like the sample entries of the Word template); appendix
+with "A" in the footer and its own page numbers. All values are in the "Layout" block of
+`fhs-pth-thesis.cls`, each with its source. Decisions where the sources differ are recorded in
+[`backlog/`](backlog/README.md) (ADR-2, ADR-3).
+
+The FH logo and claim in `assets/` are trademarks of FH Salzburg and are used for theses of
+this programme only.
+
+## Usage
+
+Requirements: TeX Live 2026 (or Overleaf) with LuaLaTeX and biber.
+
+```sh
+latexmk                      # builds build/thesis.pdf and build/abstract.pdf
+scripts/check-thesis.sh      # checks scope, sources, abstracts, gendering
+```
+
+On Overleaf, set the compiler to LuaLaTeX. `scripts/check-thesis.sh` needs a local build.
+
+1. Enter title, name and supervisor in `metadata.tex`.
+2. Write the chapters in `chapters/`, the abstracts in `frontmatter/`.
+3. Replace `references.bib` with your own export (e.g. Zotero with Better BibTeX, format
+   BibLaTeX). Check every reference by hand (LF 5.4.1).
+4. Declare abbreviations in `abbreviations.tex`, use them with `\ac{ID}`.
+5. For an empirical thesis use `\documentclass[empirical]{fhs-pth-thesis}`.
+
+### Commands for the text
+
+| Command | Purpose |
+|---|---|
+| `\researchquestion{…}` | research question in the introduction, indented |
+| `\shortquote{…}` | direct quotation under 40 words |
+| `\begin{longquote}[\parencite[12]{key}] … \end{longquote}` | direct quotation over 40 words |
+| `\begin{landscapepage} … \end{landscapepage}` | landscape pages for wide tables (`longtable` may span pages) |
+| `\tablefont[8]` | smaller font and column gap for wide tables |
+| `\tablenote{…}` | "Anmerkung." below a table, 9 pt |
+| `\aiprompt{date}{AI}{link}{prompt}{result}` | AI documentation in the appendix (LF 2.2) |
+
+A landscape page holds only its table; the rest of the last landscape page stays empty, the
+text continues on the next portrait page.
+
+Citations: `\parencite[12]{key}` gives "(Author, 2024, S. 12)", `\parencite[12--14]{key}`
+"S. 12–14". biblatex-apa writes English titles in sentence case: protect proper nouns and
+abbreviations in the .bib file with braces, e.g. `title = {Heat training before the {Tour de France}}`.
+
+### Word count
+
+The class counts the words of the running text while typesetting, like Word counts the finished
+text: every paragraph from the introduction to the conclusion, including citations and
+abbreviations; not counted are headings, tables, figures, captions, table notes and landscape
+pages. The number is in the log (`words of running text`) and is checked by
+`scripts/check-thesis.sh`.
+
+Not part of the thesis and therefore not in this template: the citation supplement ("Beiblatt
+zur Zitierung", LF 4.2.8), the Turnitin upload and the blocking notice ("Sperrvermerk", added by
+the programme office).
+
+## Development
+
+`scripts/check.sh` builds the template and runs all tests (layout values, word count, checks,
+repository hygiene). Contributions: [CONTRIBUTING.md](CONTRIBUTING.md). Plans and decisions:
+[backlog](backlog/README.md).
+
+## License
+
+MIT, see [LICENSE](LICENSE). Not affiliated with or endorsed by FH Salzburg.

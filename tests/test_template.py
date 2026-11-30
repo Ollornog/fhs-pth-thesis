@@ -1,0 +1,169 @@
+"""Build the template and check the layout against the measured Word template values.
+
+Every value checked here has a source in the class comments (guideline section,
+examination regulations or the Word template). The build runs in a fresh temporary
+directory each time, so the suite is repeatable.
+"""
+from __future__ import annotations
+
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _kit.report import Report  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+FIXTURES = Path(__file__).resolve().parent / "fixtures"
+r = Report("Template — build and layout")
+
+TEMPLATE_FILES = ["fhs-pth-thesis.cls", "thesis.tex", "abstract.tex", "metadata.tex",
+                  "abbreviations.tex", "references.bib", "latexmkrc"]
+TEMPLATE_DIRS = ["chapters", "frontmatter", "appendix", "assets", "scripts"]
+
+
+def copy_template(dest: Path) -> None:
+    for f in TEMPLATE_FILES:
+        shutil.copy2(ROOT / f, dest / f)
+    for d in TEMPLATE_DIRS:
+        shutil.copytree(ROOT / d, dest / d)
+
+
+def build(workdir: Path, *files: str) -> subprocess.CompletedProcess:
+    return subprocess.run(["latexmk", *files], cwd=workdir, capture_output=True, text=True)
+
+
+def pdftext_bbox(pdf: Path, page: int) -> list[tuple[float, float, float, float, str]]:
+    out = subprocess.run(["pdftotext", "-f", str(page), "-l", str(page), "-bbox", str(pdf), "-"],
+                         capture_output=True, text=True, check=True).stdout
+    words = re.findall(r'<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="([\d.]+)">'
+                       r'([^<]*)</word>', out)
+    return [(float(a), float(b), float(c), float(d), w) for a, b, c, d, w in words]
+
+
+def page_size(pdf: Path, page: int) -> tuple[float, float]:
+    out = subprocess.run(["pdfinfo", "-f", str(page), "-l", str(page), str(pdf)],
+                         capture_output=True, text=True, check=True).stdout
+    m = re.search(rf"Page\s+{page} size:\s+([\d.]+) x ([\d.]+)", out)
+    return float(m.group(1)), float(m.group(2))
+
+
+def page_count(pdf: Path) -> int:
+    out = subprocess.run(["pdfinfo", str(pdf)], capture_output=True, text=True, check=True).stdout
+    return int(re.search(r"^Pages:\s+(\d+)", out, re.M).group(1))
+
+
+def near(a: float, b: float, tol: float = 0.6) -> bool:
+    return abs(a - b) <= tol
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    work = Path(tmp)
+    copy_template(work)
+    res = build(work)
+    r.check("template builds (latexmk, LuaLaTeX + biber)", res.returncode == 0,
+            res.stdout[-500:] + res.stderr[-500:])
+    build_dir = work / "build"
+    pdf = build_dir / "thesis.pdf"
+    log = (build_dir / "thesis.log").read_text(encoding="utf-8", errors="replace") \
+        if (build_dir / "thesis.log").exists() else ""
+
+    warnings = [line for line in log.splitlines()
+                if re.search(r"warning", line, re.I) and "infwarerr" not in line]
+    r.check("no warnings in the log", not warnings, " | ".join(warnings[:3]))
+    r.check("no missing glyphs", "Missing character" not in log)
+    r.check("thesis has 12 pages", pdf.exists() and page_count(pdf) == 12,
+            str(page_count(pdf)) if pdf.exists() else "no PDF")
+    r.check("abstract PDF has 2 pages (one per language, LF 5.1)",
+            page_count(build_dir / "abstract.pdf") == 2)
+
+    fonts = subprocess.run(["pdffonts", str(pdf)], capture_output=True, text=True).stdout
+    body_fonts = [l for l in fonts.splitlines()[2:] if "Arimo" in l or "Arial" in l]
+    not_embedded = [l for l in fonts.splitlines()[2:] if l.split() and " no " in f" {l} "
+                    and l.split()[-5] == "no"]
+    r.check("body font is Arial or metric-identical Arimo (Word)", bool(body_fonts))
+    r.check("all fonts embedded", not not_embedded, " | ".join(not_embedded[:2]))
+
+    # Page 1: title page (Roman I, no visible page number)
+    p1 = pdftext_bbox(pdf, 1)
+    r.check("title page shows BACHELORARBEIT", any(w[4] == "BACHELORARBEIT" for w in p1))
+    r.check("title page details start 3 cm from the left (Word)",
+            any(w[4].startswith("Studierende") and near(w[0], 85.04, 1.0) for w in p1))
+    r.check("front matter shows no page number (Word)",
+            not any(re.fullmatch(r"[IVX]+", w[4]) and w[1] > 780 for w in pdftext_bbox(pdf, 2)))
+
+    # Page 6: first page of the main text (Arabic 1, LF 5.1)
+    p6 = pdftext_bbox(pdf, 6)
+    r.check("introduction starts on Arabic page 1, number bottom right (Word)",
+            any(w[4] == "1" and w[1] > 780 and near(w[2], 524.4, 1.0) for w in p6))
+    lefts = sorted({round(w[0], 1) for w in p6 if w[1] < 780})
+    r.check("text starts 3 cm from the left edge (Word)", bool(lefts) and near(lefts[0], 85.04, 1.0),
+            str(lefts[:3]))
+    lines = sorted({round(w[1], 1) for w in p6 if w[4].startswith("Platzhaltertext")})
+    body_tops = sorted({round(w[1], 1) for w in p6 if near(w[0], 85.04, 1.0) and 90 < w[1] < 200})
+    pitches = [b - a for a, b in zip(body_tops, body_tops[1:])]
+    r.check("body line pitch 18.95 pt = 1.5 lines at 11 pt (Word)",
+            any(near(p, 18.95, 0.2) for p in pitches), str(pitches[:4]))
+
+    # Lists: "Abbildung 1: Title" (Word)
+    lof = subprocess.run(["pdftotext", "-f", "9", "-l", "9", str(pdf), "-"],
+                         capture_output=True, text=True).stdout
+    r.check("list of figures entry reads 'Abbildung 1: …' (Word)",
+            "Abbildung 1: Beispielabbildung" in lof, lof[:200])
+    r.check("list of abbreviations reads 'ID: long form' (Word)", "ROM: Range of Motion" in lof)
+
+    # Landscape page in the appendix: real landscape page size, page number at the bottom
+    w12, h12 = page_size(pdf, 12)
+    r.check("landscape page is 297 x 210 mm", near(w12, 841.89, 1) and near(h12, 595.28, 1))
+    p12 = pdftext_bbox(pdf, 12)
+    r.check("landscape page shows 'A' and the page number at its bottom (Word)",
+            any(w[4] == "A" and w[1] > 520 for w in p12) and any(w[4] == "2" and w[1] > 520 for w in p12))
+    w11, h11 = page_size(pdf, 11)
+    r.check("appendix starts in portrait", near(w11, 595.28, 1))
+
+    # Statutory declaration: wording of the examination regulations 6.4
+    p2 = " ".join(w[4] for w in pdftext_bbox(pdf, 2))
+    r.check("statutory declaration with the PO wording",
+            "Hiermit erkläre ich an Eides statt" in p2 and "durch künstliche" in p2)
+    title_date = re.search(r"Salzburg, am (\S+)", " ".join(w[4] for w in p1))
+    r.check("statutory declaration carries the date of the title page",
+            title_date is not None and title_date.group(1) in p2.split(),
+            title_date.group(1) if title_date else "no date on the title page")
+
+    # check-thesis.sh on the template: placeholders are too short -> exit 1, scope red
+    chk = subprocess.run(["scripts/check-thesis.sh"], cwd=work, capture_output=True, text=True)
+    r.check("check-thesis.sh fails on the placeholder template", chk.returncode == 1, chk.stdout[-300:])
+    r.check("check-thesis.sh reports the scope as red", "❌ Umfang" in chk.stdout)
+    r.check("check-thesis.sh finds no ungendered forms in the template", "✅ Gendern" in chk.stdout)
+
+    # Gender check: an ungendered form is found, gendered forms are not
+    chapter = work / "chapters" / "05-discussion.tex"
+    original = chapter.read_text(encoding="utf-8")
+    chapter.write_text(original + "\nDie Patient*innen und Teilnehmer:innen.\n", encoding="utf-8")
+    chk = subprocess.run(["scripts/check-thesis.sh"], cwd=work, capture_output=True, text=True)
+    r.check("gendered forms pass the gender check", "✅ Gendern" in chk.stdout)
+    chapter.write_text(original + "\nDie Patienten wurden befragt.\n", encoding="utf-8")
+    chk = subprocess.run(["scripts/check-thesis.sh"], cwd=work, capture_output=True, text=True)
+    r.check("an ungendered form fails the gender check", "❌ Gendern" in chk.stdout)
+    chapter.write_text(original, encoding="utf-8")
+
+# Word count: fixture with a known number of counted words
+with tempfile.TemporaryDirectory() as tmp:
+    work = Path(tmp)
+    for f in ["fhs-pth-thesis.cls", "references.bib", "abbreviations.tex"]:
+        shutil.copy2(ROOT / f, work / f)
+    shutil.copy2(FIXTURES / "wordcount.tex", work / "wordcount.tex")
+    res = subprocess.run(["latexmk", "-lualatex", "-interaction=nonstopmode", "-halt-on-error",
+                          "wordcount.tex"], cwd=work, capture_output=True, text=True)
+    aux = (work / "wordcount.aux").read_text(encoding="utf-8") if (work / "wordcount.aux").exists() else ""
+    m = re.search(r"\\fhs@wordcount\{(\d+)\}", aux)
+    # 7 words + citation "(Beispiel, 2022)." = 2 + "Range of Motion (ROM) sechs." = 5 -> 14;
+    # not counted: front matter, headings, table, caption, table note, landscape page, back matter.
+    r.check("word count of the fixture is 14 (running text incl. citations, LF 3.2.6)",
+            res.returncode == 0 and m is not None and int(m.group(1)) == 14,
+            m.group(1) if m else res.stdout[-300:])
+
+sys.exit(r.done())

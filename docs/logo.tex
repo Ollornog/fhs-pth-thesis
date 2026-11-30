@@ -1,0 +1,20 @@
+% Repository logo: FH Salzburg logo, LaTeX wordmark, programme and year.
+% Build: lualatex logo.tex && pdftoppm -r 300 -png -singlefile logo.pdf logo
+\documentclass{article}
+\usepackage{fontspec}
+\usepackage{graphicx}
+\usepackage[paperwidth=4.2cm,paperheight=4.2cm,margin=0cm]{geometry}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newfontfamily\arimo{Arimo}[Extension=.ttf, UprightFont=*-Regular,
+  BoldFont=*-Bold]
+\begin{document}
+\centering
+\vbox to \textheight{\vfill
+  \hbox to \textwidth{\hfill\includegraphics[width=1.9cm]{fhs-logo-crop}\hfill}
+  \vspace{1.5mm}
+  \hbox to \textwidth{\hfill\fontsize{24}{26}\selectfont\LaTeX\hfill}
+  \vspace{1.5mm}
+  \hbox to \textwidth{\hfill\arimo\fontsize{9}{11}\selectfont Physiotherapie 2026\hfill}
+\vfill}
+\end{document}

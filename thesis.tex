@@ -1,0 +1,36 @@
+% Main document. Compile with LuaLaTeX + biber, e.g. `latexmk` (see latexmkrc).
+% Class options: literature (default) | empirical.
+\documentclass{fhs-pth-thesis}
+
+\input{metadata}
+\input{abbreviations}
+\addbibresource{references.bib}
+
+\begin{document}
+
+% ---- Front matter (counted Roman from I, no visible page number) ----
+\maketitlepage
+\makedeclaration
+\input{frontmatter/abstract-de}
+\input{frontmatter/abstract-en}
+% \input{frontmatter/acknowledgements}   % optional
+\tableofcontents
+
+% ---- Main text (Arabic page numbers from 1, LF 5.1) ----
+\mainmatter
+\input{chapters/01-introduction}
+\input{chapters/02-methods}
+\input{chapters/03-background}
+\input{chapters/04-results}
+\input{chapters/05-discussion}
+\input{chapters/06-conclusion}
+
+% ---- Lists and bibliography (page numbers continue, LF 5.1) ----
+\backmatter
+
+% ---- Appendix (own page numbers from 1, footer "A", LF 4.2.7) ----
+\appendix
+\input{appendix/a-ai-documentation}
+\input{appendix/b-further-material}
+
+\end{document}

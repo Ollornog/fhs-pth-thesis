@@ -1,0 +1,106 @@
+<p align="center"><img src="../docs/logo.png" alt="fhs-pth-thesis" width="250" height="250"></p>
+
+<h1 align="center">fhs-pth-thesis</h1>
+
+<p align="center"><a href="../README.md">English</a> · <b>Deutsch</b></p>
+
+<p align="right"><a href="../LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="Lizenz: MIT"></a></p>
+
+Inoffizielle LaTeX-Vorlage für die Bachelorarbeit im Studiengang Physiotherapie der
+Fachhochschule Salzburg.
+
+Sie bildet die Word-Formatvorlage der FH (Moodle-Kurs) nach und setzt die Vorgaben des
+*Leitfadens zur Erstellung von Bachelorarbeiten, Version 5.0 vom 31. August 2026* und der
+*Prüfungsordnung 6.4 vom 1. Juli 2026* um. Der Leitfaden verlangt die Word-Vorlage: **vorher mit
+der Formalbegutachtung klären, ob eine LaTeX-Fassung akzeptiert wird.**
+
+## Was umgesetzt ist
+
+| Vorgabe | Quelle | Umsetzung |
+|---|---|---|
+| Reihenfolge: Titelblatt, Eidesstattliche Erklärung, Zusammenfassung/Abstract, Inhaltsverzeichnis, Kapitel, Verzeichnisse, Literatur, Anhang | LF 5.1 | `thesis.tex` |
+| Seitenzählung römisch ab I auf dem Titelblatt, arabisch ab 1 bei der Einleitung, Anhang eigene Zählung | LF 5.1, 4.2.7 | Klasse; Anhang ab 1 mit „A“ in der Fußzeile |
+| Inhaltsverzeichnis max. 3 Ebenen, Überschriften max. 4 Ebenen | LF 5.1, 5.3.1 | `tocdepth`, `secnumdepth` |
+| Kapitel: Einleitung, Methodik, Theoretischer Hintergrund, Ergebnisse, Diskussion (mit Fazit für die Praxis), Conclusio | LF 4.2, Formalprotokoll | `chapters/` |
+| Eidesstattliche Erklärung im Wortlaut der Prüfungsordnung, eigenhändige Unterschrift | PO § 24 Abs. 8, Begriffsbestimmungen | `\makedeclaration` |
+| Zusammenfassung und Abstract je einseitig mit Schlüsselwörtern, gesondert als PDF | LF 5.1 | `abstractpage`, `abstract.tex`, Warnung bei mehr als einer Seite |
+| Abbildungs- und Tabellenverzeichnis nur wenn vorhanden, Abkürzungsverzeichnis | LF 5.1 | automatisch, `acro` |
+| Abbildungen und Tabellen durchgehend nummeriert und beschriftet | LF 5.2.3 | `Tabelle 1: …` oben, `Abbildung 1: …` unten |
+| APA in der aktuellen Version | LF 5.4.1 | `biblatex-apa` (APA 7), österreichisches Deutsch, hängender Einzug |
+| Je KI-Werkzeug ein Beispielprompt mit Datum, Name, Weblink, Prompt, Ergebnis | LF 2.2 | `\aiprompt` im Anhang |
+| 7.000–9.000 Wörter Fließtext, ≥ 30 Quellen (empirisch ≥ 20), mehr als die Hälfte Zeitschriftenartikel, ≥ 10 Quellen im Ergebnisteil | LF 3.2.6, 4.3 | `scripts/check-thesis.sh` |
+| Gleichstellungsorientierte Sprache (sonst „Nicht genügend“) | LF 2.4 | `scripts/check-thesis.sh` meldet häufige ungegenderte Formen |
+
+## Layout
+
+Nach den Formatvorlagen der Word-Datei: A4, Rand links 3 cm, sonst 2,5 cm; Arial 11 pt (ohne
+installiertes Arial die maßgleiche Arimo), 1,5-zeilig, Blocksatz, kein Abstand zwischen
+Absätzen; Überschriften 14 pt fett / 14 pt / 10 pt, Nummern ohne Schlusspunkt; keine Kopfzeile,
+Seitenzahl rechts unten, Vorspann ohne sichtbare Seitenzahl; Tabellentitel oben,
+Abbildungstitel unten; Titelblatt mit FH-Logo und Claim; Literaturverzeichnis 10 pt mit
+hängendem Einzug 1,27 cm nach APA (Klassenoption `flatbib`: bündig wie die Beispieleinträge der
+Word-Vorlage); Anhang mit „A“ in der Fußzeile und eigener Zählung. Alle Werte stehen mit Quelle
+im Block „Layout“ in `fhs-pth-thesis.cls`. Wo die Quellen voneinander abweichen, ist die
+Entscheidung im [Backlog](../backlog/README.md) festgehalten (ADR-2, ADR-3).
+
+FH-Logo und Claim in `assets/` sind Marken der FH Salzburg und nur für Arbeiten dieses
+Studiengangs gedacht.
+
+## Verwendung
+
+Voraussetzung: TeX Live 2026 (oder Overleaf) mit LuaLaTeX und biber.
+
+```sh
+latexmk                      # erzeugt build/thesis.pdf und build/abstract.pdf
+scripts/check-thesis.sh      # prüft Umfang, Quellen, Abstracts, Gendern
+```
+
+Auf Overleaf als Compiler LuaLaTeX einstellen. `scripts/check-thesis.sh` braucht einen lokalen
+Build.
+
+1. Titel, Name und Betreuung in `metadata.tex` eintragen.
+2. Kapitel in `chapters/` schreiben, Zusammenfassung und Abstract in `frontmatter/`.
+3. `references.bib` durch den eigenen Export ersetzen (z. B. Zotero mit Better BibTeX, Format
+   BibLaTeX). Jede Angabe von Hand prüfen (LF 5.4.1).
+4. Abkürzungen in `abbreviations.tex` anlegen und mit `\ac{ID}` verwenden.
+5. Für eine empirische Arbeit `\documentclass[empirical]{fhs-pth-thesis}`.
+
+### Befehle für den Text
+
+| Befehl | Zweck |
+|---|---|
+| `\researchquestion{…}` | Forschungsfrage in der Einleitung, eingerückt |
+| `\shortquote{…}` | direktes Zitat unter 40 Wörtern |
+| `\begin{longquote}[\parencite[12]{key}] … \end{longquote}` | direktes Zitat über 40 Wörter |
+| `\begin{landscapepage} … \end{landscapepage}` | Querformatseiten für breite Tabellen (`longtable` darf umbrechen) |
+| `\tablefont[8]` | kleinere Schrift und Spaltenabstand für breite Tabellen |
+| `\tablenote{…}` | „Anmerkung.“ unter einer Tabelle, 9 pt |
+| `\aiprompt{Datum}{KI}{Link}{Prompt}{Ergebnis}` | KI-Dokumentation im Anhang (LF 2.2) |
+
+Eine Querformatseite trägt nur ihre Tabelle; der Rest der letzten Querseite bleibt leer, der Text
+geht auf der nächsten Hochformatseite weiter.
+
+Zitieren: `\parencite[12]{key}` ergibt „(Autor, 2024, S. 12)“, `\parencite[12--14]{key}`
+„S. 12–14“. biblatex-apa setzt englische Titel in Satzschreibung: Eigennamen und Abkürzungen in
+der .bib-Datei in Klammern schützen, z. B. `title = {Heat training before the {Tour de France}}`.
+
+### Wortzählung
+
+Die Klasse zählt die Wörter des Fließtexts beim Setzen, so wie Word den fertigen Text zählt:
+jeden Absatz von der Einleitung bis zur Conclusio, mit Kurzbelegen und Abkürzungen; nicht
+gezählt werden Überschriften, Tabellen, Abbildungen, Beschriftungen, Tabellenanmerkungen und
+Querformatseiten. Die Zahl steht im Log (`words of running text`) und wird von
+`scripts/check-thesis.sh` geprüft.
+
+Nicht Teil der Arbeit und daher nicht in der Vorlage: das Beiblatt zur Zitierung (LF 4.2.8),
+der Turnitin-Upload und der Sperrvermerk (setzt die Studiengangsadministration).
+
+## Entwicklung
+
+`scripts/check.sh` baut die Vorlage und führt alle Tests aus (Layoutwerte, Wortzählung,
+Prüfungen, Repo-Hygiene). Mitwirken: [CONTRIBUTING](CONTRIBUTING.de.md). Pläne und
+Entscheidungen: [Backlog](../backlog/README.md).
+
+## Lizenz
+
+MIT, siehe [LICENSE](../LICENSE). Keine offizielle Vorlage der FH Salzburg.

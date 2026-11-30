@@ -1,0 +1,39 @@
+\chapter{Ergebnisse}\label{ch:results}
+% LF 4.2.4: results of the literature search that answer the research
+% question; make the quality of the included literature visible.
+% Literature review: at least 10 sources must be used directly in this
+% chapter (LF 4.3); scripts/check-thesis.sh counts them (citations in tables of
+% this file count, too).
+% Empirical thesis: results of assessments, interviews, measurements and
+% statistics.
+% Figures and tables: self-explanatory, captioned, numbered through the
+% whole thesis, described in the text directly before or after them
+% (LF 5.2.3, Word template). Table caption above, figure caption below.
+% Own figures: "(eigene Darstellung)"; adapted: "in Anlehnung an ...".
+
+Platzhaltertext. Tabelle~\ref{tab:example} fasst die eingeschlossenen
+Studien zusammen.
+
+\begin{table}[htbp]
+  \caption{Übersicht der eingeschlossenen Studien}
+  \label{tab:example}
+  \begin{tabularx}{\textwidth}{@{}lXl@{}}
+    \toprule
+    \textbf{Studie} & \textbf{Intervention} & \textbf{Design}\\
+    \midrule
+    \textcite{mustermann_2024} & Platzhaltertext & \ac{RCT}\\
+    \textcite{beispiel_2022} & Platzhaltertext & Fachbuch\\
+    \bottomrule
+  \end{tabularx}
+  \tablenote{Platzhalter für eine Anmerkung zur Tabelle.}
+\end{table}
+
+Abbildung~\ref{fig:example} zeigt Platzhaltertext.
+
+\begin{figure}[htbp]
+  \centering
+  \fbox{\parbox[c][4cm][c]{0.6\textwidth}{\centering Platzhalter-Abbildung\\
+    \footnotesize\texttt{\textbackslash includegraphics\{figures/datei\}}}}
+  \caption{Beispielabbildung (in Anlehnung an \textcite{mustermann_2024})}
+  \label{fig:example}
+\end{figure}

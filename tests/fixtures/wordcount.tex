@@ -1,0 +1,26 @@
+% Fixture for tests/test_template.py: exactly 14 words are counted.
+\documentclass{fhs-pth-thesis}
+\input{abbreviations}
+\addbibresource{references.bib}
+\begin{document}
+Vorspann zählt nicht mit.
+\mainmatter
+\chapter{Überschrift zählt nicht}
+Eins zwei drei vier fünf sechs sieben \parencite{beispiel_2022}.
+
+\ac{ROM} sechs.
+
+\begin{table}[h]
+  \caption{Beschriftung zählt nicht}
+  \begin{tabular}{ll}
+    Tabelle & zählt\\
+    nicht & mit\\
+  \end{tabular}
+  \tablenote{Anmerkung zählt nicht.}
+\end{table}
+
+\begin{landscapepage}
+Querformat zählt nicht.
+\end{landscapepage}
+\backmatter
+\end{document}

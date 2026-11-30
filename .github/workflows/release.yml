@@ -1,0 +1,58 @@
+name: Release
+
+# A tag vX.Y.Z publishes the release: the template as a ZIP (also for Overleaf), the example
+# PDFs and SHA256SUMS. Nothing is published without a tag.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Tag matches the class version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version=$(sed -n 's/.*\\ProvidesClass{fhs-pth-thesis}\[[0-9/]* v\([0-9.]*\) .*/\1/p' fhs-pth-thesis.cls)
+          test "v$version" = "$TAG" || { echo "tag $TAG != class version v$version"; exit 1; }
+          grep -q "^## \[$version\]" CHANGELOG.md || { echo "CHANGELOG has no $version"; exit 1; }
+
+      - uses: TeX-Live/setup-texlive-action@eb78d21f41941476d9121e3a0abcab73265c876f  # v4.1.1
+        with:
+          package-file: .github/tl_packages
+
+      - name: poppler-utils
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils
+
+      - name: Suite
+        run: ./scripts/check.sh
+
+      - name: Build artefacts
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          latexmk
+          mkdir -p dist
+          cp build/thesis.pdf "dist/fhs-pth-thesis-$TAG-example.pdf"
+          cp build/abstract.pdf "dist/fhs-pth-thesis-$TAG-abstract.pdf"
+          git archive --format=zip --prefix="fhs-pth-thesis-$TAG/" -o "dist/fhs-pth-thesis-$TAG.zip" HEAD \
+            fhs-pth-thesis.cls thesis.tex abstract.tex metadata.tex abbreviations.tex references.bib \
+            latexmkrc chapters frontmatter appendix assets scripts/check-thesis.sh LICENSE README.md i18n/README.de.md
+          cd dist && sha256sum * > SHA256SUMS
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: gh release create "$TAG" dist/* --generate-notes --verify-tag
