@@ -49,6 +49,10 @@ Studiengangs gedacht.
 
 Voraussetzung: TeX Live 2026 (oder Overleaf) mit LuaLaTeX und biber.
 
+Für die eigene Arbeit das ZIP des neuesten Releases nehmen: Es enthält nur die Vorlage und
+`scripts/check-thesis.sh`. Die übrigen Dateien in `scripts/` und `tests/` des Repos dienen der
+Entwicklung der Vorlage.
+
 ```sh
 latexmk                      # erzeugt build/thesis.pdf und build/abstract.pdf
 scripts/check-thesis.sh      # prüft Umfang, Quellen, Abstracts, Gendern

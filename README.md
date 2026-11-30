@@ -50,6 +50,10 @@ this programme only.
 
 Requirements: TeX Live 2026 (or Overleaf) with LuaLaTeX and biber.
 
+For your own thesis, take the ZIP of the latest release: it contains only the template and
+`scripts/check-thesis.sh`. The other files in `scripts/` and `tests/` of the repository are for
+developing the template.
+
 ```sh
 latexmk                      # builds build/thesis.pdf and build/abstract.pdf
 scripts/check-thesis.sh      # checks scope, sources, abstracts, gendering
