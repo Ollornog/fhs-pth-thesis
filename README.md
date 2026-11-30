@@ -87,7 +87,8 @@ On Overleaf, set the compiler to LuaLaTeX. `scripts/check-thesis.sh` needs a loc
 
 Refer to every table and figure in the text (`Abbildung~\ref{fig:…}`, labels start with `tab:`
 or `fig:`; checked by `scripts/check-thesis.sh`). A landscape page holds only its table; the rest of the last landscape page stays empty, the
-text continues on the next portrait page.
+text continues on the next portrait page. A heading that belongs to a landscape table goes inside
+the `landscapepage` environment, before the table; otherwise it stays alone on the portrait page.
 
 Tables and figures stand exactly where they are in the source, between two paragraphs, as the
 Word template asks (placement `H` is the default; the price is some space at the bottom of a

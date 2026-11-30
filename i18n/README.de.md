@@ -87,7 +87,9 @@ Build.
 
 Jede Tabelle und Abbildung im Text erwähnen (`Abbildung~\ref{fig:…}`, Labels beginnen mit `tab:`
 oder `fig:`; prüft `scripts/check-thesis.sh`). Eine Querformatseite trägt nur ihre Tabelle; der Rest der letzten Querseite bleibt leer, der Text
-geht auf der nächsten Hochformatseite weiter.
+geht auf der nächsten Hochformatseite weiter. Eine Überschrift, die zu einer Querformat-Tabelle
+gehört, steht in der `landscapepage`-Umgebung vor der Tabelle; sonst bleibt sie allein auf der
+Hochformatseite stehen.
 
 Tabellen und Abbildungen stehen genau dort, wo sie im Quelltext stehen, zwischen zwei Absätzen,
 wie es die Word-Vorlage verlangt (Platzierung `H` ist Standard; der Preis ist etwas Leerraum am

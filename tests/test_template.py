@@ -75,7 +75,7 @@ with tempfile.TemporaryDirectory() as tmp:
                 if re.search(r"warning", line, re.I) and "infwarerr" not in line]
     r.check("no warnings in the log", not warnings, " | ".join(warnings[:3]))
     r.check("no missing glyphs", "Missing character" not in log)
-    r.check("thesis has 12 pages", pdf.exists() and page_count(pdf) == 12,
+    r.check("thesis has 13 pages", pdf.exists() and page_count(pdf) == 13,
             str(page_count(pdf)) if pdf.exists() else "no PDF")
     r.check("abstract PDF has 2 pages (one per language, LF 5.1)",
             page_count(build_dir / "abstract.pdf") == 2)
@@ -116,26 +116,26 @@ with tempfile.TemporaryDirectory() as tmp:
     r.check("\\tablerowsep adds 3 pt between table rows", near(gap, 20.25, 0.6), f"{gap:.2f}")
 
     # Bibliography: hanging indent 0.5 cm (Word template comment) = 14.17 pt
-    bib = pdftext_bbox(pdf, 10)
+    bib = pdftext_bbox(pdf, 11)
     starts = sorted({round(w[0], 1) for w in bib if w[1] > 100 and w[1] < 780})
     r.check("bibliography has a hanging indent of 0.5 cm (Word comment)",
             len(starts) >= 2 and near(starts[0], 85.04, 1.0) and any(near(x, 85.04 + 14.17, 0.8) for x in starts),
             str(starts[:4]))
 
     # Lists: "Abbildung 1: Title" (Word)
-    lof = subprocess.run(["pdftotext", "-f", "9", "-l", "9", str(pdf), "-"],
+    lof = subprocess.run(["pdftotext", "-f", "9", "-l", "10", str(pdf), "-"],
                          capture_output=True, text=True).stdout
     r.check("list of figures entry reads 'Abbildung 1: …' (Word)",
             "Abbildung 1: Beispielabbildung" in lof, lof[:200])
     r.check("list of abbreviations reads 'ID: long form' (Word)", "ROM: Range of Motion" in lof)
 
     # Landscape page in the appendix: real landscape page size, page number at the bottom
-    w12, h12 = page_size(pdf, 12)
+    w12, h12 = page_size(pdf, 13)
     r.check("landscape page is 297 x 210 mm", near(w12, 841.89, 1) and near(h12, 595.28, 1))
-    p12 = pdftext_bbox(pdf, 12)
+    p12 = pdftext_bbox(pdf, 13)
     r.check("landscape page shows 'A' and the page number at its bottom (Word)",
             any(w[4] == "A" and w[1] > 520 for w in p12) and any(w[4] == "2" and w[1] > 520 for w in p12))
-    w11, h11 = page_size(pdf, 11)
+    w11, h11 = page_size(pdf, 12)
     r.check("appendix starts in portrait", near(w11, 595.28, 1))
 
     # Statutory declaration: wording of the examination regulations 6.4
@@ -146,8 +146,8 @@ with tempfile.TemporaryDirectory() as tmp:
     r.check("statutory declaration has no dotted lines (PO 2026-11-30)",
             not any("....." in w[4] for w in p2w))
     title_date = re.search(r"Salzburg, am (\S+)", " ".join(w[4] for w in p1))
-    r.check("date on the declaration is indented 0.5 cm",
-            title_date is not None and any(w[4] == title_date.group(1) and near(w[0], 85.04 + 14.17, 0.6)
+    r.check("date on the declaration starts at the text margin (PO 2026-11-30)",
+            title_date is not None and any(w[4] == title_date.group(1) and near(w[0], 85.04, 0.6)
                                            for w in p2w))
     r.check("statutory declaration carries the date of the title page",
             title_date is not None and title_date.group(1) in p2.split(),
@@ -233,6 +233,78 @@ with tempfile.TemporaryDirectory() as tmp:
     r.check("a figure stands between the paragraphs around it",
             all(k in ys for k in ("Vorabsatz.", "Abbildungstitel", "Nachabsatz."))
             and ys["Vorabsatz."] < ys["Abbildungstitel"] < ys["Nachabsatz."], str(ys)[:150])
+
+# Lists: kept together, list of abbreviations on a new page (PO 2026-11-30)
+with tempfile.TemporaryDirectory() as tmp:
+    work = Path(tmp)
+    shutil.copy2(ROOT / "fhs-pth-thesis.cls", work / "fhs-pth-thesis.cls")
+    shutil.copy2(FIXTURES / "lists-keep-together.tex", work / "lists.tex")
+    res = subprocess.run(["latexmk", "-lualatex", "-interaction=nonstopmode", "-halt-on-error", "lists.tex"],
+                         cwd=work, capture_output=True, text=True)
+    lpdf = work / "lists.pdf"
+    pages = {}
+    if res.returncode == 0:
+        for p in range(1, page_count(lpdf) + 1):
+            pages[p] = " ".join(w[4] for w in pdftext_bbox(lpdf, p))
+    lot = [p for p, t in pages.items() if "Tabellenverzeichnis" in t]
+    lof = [p for p, t in pages.items() if "Abbildungsverzeichnis" in t]
+    lot_entries = [p for p, t in pages.items() if lof and p >= lof[0]
+                   and ("Tabelle 1: Tabelle" in t or "Tabelle 6: Tabelle" in t)]
+    r.check("a list that does not fit on the rest of the page moves as a whole",
+            len(lot) == 1 and set(lot_entries) == set(lot) and lof and lot[0] > lof[0],
+            f"lof {lof} lot {lot} entries {lot_entries}")
+    acr = [p for p, t in pages.items() if "Abkürzungsverzeichnis" in t]
+    r.check("the list of abbreviations starts on a new page",
+            len(acr) == 1 and pages[acr[0]].lstrip().startswith("Abkürzungsverzeichnis"),
+            pages.get(acr[0], "")[:80] if acr else "missing")
+
+# Bibliography: no entry is split across pages (PO 2026-11-30). Long entries with a
+# hanging indent: every bibliography page starts with the first line of an entry
+# (at the margin), never with a continuation line (indented 0.5 cm).
+with tempfile.TemporaryDirectory() as tmp:
+    work = Path(tmp)
+    shutil.copy2(ROOT / "fhs-pth-thesis.cls", work / "fhs-pth-thesis.cls")
+    entries = []
+    for i in range(40):
+        words = " ".join(f"Wort{i}x{j}" for j in range(28 + (i % 5) * 6))
+        entries.append(f"@book{{b{i:02d},\n  author = {{Autor{i:02d}, Anna}},\n  title = {{{words}}},\n"
+                       f"  publisher = {{Verlag}},\n  date = {{2020}},\n}}\n")
+    (work / "long.bib").write_text("".join(entries), encoding="utf-8")
+    (work / "bib.tex").write_text("\\documentclass{fhs-pth-thesis}\n\\addbibresource{long.bib}\n"
+                                  "\\begin{document}\n\\mainmatter\nText.\\nocite{*}\n\\backmatter\n"
+                                  "\\end{document}\n", encoding="utf-8")
+    res = subprocess.run(["latexmk", "-lualatex", "-interaction=nonstopmode", "-halt-on-error", "bib.tex"],
+                         cwd=work, capture_output=True, text=True)
+    bpdf = work / "bib.pdf"
+    split = []
+    if res.returncode == 0:
+        bib_pages = [p for p in range(1, page_count(bpdf) + 1)
+                     if any(w[4].startswith("Autor") for w in pdftext_bbox(bpdf, p))]
+        for p in bib_pages[1:]:
+            body = [w for w in pdftext_bbox(bpdf, p) if w[1] < 780]
+            first = min(body, key=lambda w: (round(w[1]), w[0])) if body else None
+            if first is None or not near(first[0], 85.04, 1.0):
+                split.append(p)
+    r.check("no bibliography entry is split across pages",
+            res.returncode == 0 and len(bib_pages) >= 3 and not split,
+            f"pages {bib_pages if res.returncode == 0 else res.stdout[-200:]} split {split}")
+
+# No single last line of a paragraph at the top of a page (widow, PO 2026-11-30): a paragraph
+# of 6 lines where only 5 fit takes at least one more line to the next page.
+with tempfile.TemporaryDirectory() as tmp:
+    work = Path(tmp)
+    shutil.copy2(ROOT / "fhs-pth-thesis.cls", work / "fhs-pth-thesis.cls")
+    lines = "\\\\ ".join(f"Zeile{i}" for i in range(1, 7))
+    (work / "widow.tex").write_text(
+        "\\documentclass{fhs-pth-thesis}\n\\begin{document}\n\\mainmatter\n"
+        "\\vspace*{\\dimexpr\\textheight-5\\baselineskip-\\topskip\\relax}\n\n"
+        f"{lines}\n\n\\end{{document}}\n", encoding="utf-8")
+    res = subprocess.run(["latexmk", "-lualatex", "-interaction=nonstopmode", "-halt-on-error", "widow.tex"],
+                         cwd=work, capture_output=True, text=True)
+    p2 = [w[4] for w in pdftext_bbox(work / "widow.pdf", 2)] if res.returncode == 0 and \
+        page_count(work / "widow.pdf") >= 2 else []
+    r.check("no single last line of a paragraph at the top of a page",
+            sum(1 for w in p2 if w.startswith("Zeile")) >= 2, str(p2))
 
 # Word count: fixture with a known number of counted words
 with tempfile.TemporaryDirectory() as tmp:
