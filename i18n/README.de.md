@@ -14,6 +14,47 @@ Sie bildet die Word-Formatvorlage der FH (Moodle-Kurs) nach und setzt die Vorgab
 *Prüfungsordnung 6.4 vom 1. Juli 2026* um. Der Leitfaden verlangt die Word-Vorlage: **vorher mit
 der Formalbegutachtung klären, ob eine LaTeX-Fassung akzeptiert wird.**
 
+Studierende: Der [Schnellstart](#schnellstart-ohne-installation-overleaf) erklärt Schritt für
+Schritt, wie man die Arbeit mit dieser Vorlage schreibt, ohne Vorkenntnisse.
+
+## Schnellstart ohne Installation (Overleaf)
+
+Zum Schreiben im Browser; nichts installieren, keine Programmierkenntnisse nötig.
+
+1. Vorlage herunterladen: beim [neuesten Release](https://github.com/Ollornog/fhs-pth-thesis/releases/latest)
+   die Datei `fhs-pth-thesis-v….zip`.
+2. Kostenloses Konto bei [overleaf.com](https://www.overleaf.com) anlegen.
+3. In Overleaf: **New Project** → **Upload Project** → ZIP auswählen.
+4. Links oben **Menu** → **Compiler**: **LuaLaTeX** einstellen. Main document: `thesis.tex`.
+5. Grünen Knopf **Recompile** drücken. Rechts erscheint das PDF.
+6. Name, Titel und Datum in `metadata.tex` eintragen, in `chapters/01-introduction.tex` und den
+   folgenden Dateien schreiben. Textbausteine zum Kopieren (Zitate, Tabellen, Abbildungen,
+   Abkürzungen): [Spickzettel](CHEATSHEET.de.md).
+7. Literatur: in Zotero die Sammlung rechts anklicken → **Sammlung exportieren…** → Format
+   **BibLaTeX**, die Datei in Overleaf als `references.bib` hochladen (das Beispiel ersetzen).
+
+**Zeitlimit:** Das Gratis-Konto von Overleaf bricht das Kompilieren nach 10 Sekunden ab. Für den
+Anfang reicht das, eine fertige Arbeit mit 40 Seiten braucht länger. Dann fragen, ob die FH eine
+Overleaf-Lizenz hat, oder auf dem eigenen Rechner weiterarbeiten (nächster Abschnitt).
+
+Die Wortzahl steht in Overleaf unter **Logs and output files**: nach `words of running text` suchen.
+
+## Auf dem eigenen Rechner
+
+Für die ganze Arbeit; kompiliert ohne Zeitlimit.
+
+1. Eine TeX-Distribution und den Editor TeXstudio installieren:
+   Windows: [MiKTeX](https://miktex.org/download) · macOS: [MacTeX](https://www.tug.org/mactex/) ·
+   Linux: TeX Live aus der Paketverwaltung; Editor: [TeXstudio](https://www.texstudio.org/).
+2. Das ZIP in einen Ordner entpacken.
+3. In TeXstudio: **Optionen** → **TeXstudio konfigurieren** → **Erzeugen**: Standard-Compiler
+   **LuaLaTeX**, Standard-Literaturverzeichnisprogramm **Biber**.
+4. `thesis.tex` öffnen, **F5** drücken. MiKTeX fragt einmal, ob fehlende Pakete installiert werden
+   sollen: bestätigen.
+
+Mit eigener Installation prüft `scripts/check-thesis.sh` zusätzlich die Vorgaben des Leitfadens
+(Linux und macOS; unter Windows in der Git Bash).
+
 ## Was umgesetzt ist
 
 | Vorgabe | Quelle | Umsetzung |

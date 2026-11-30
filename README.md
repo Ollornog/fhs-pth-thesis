@@ -14,6 +14,46 @@ requirements of the programme guideline *Leitfaden zur Erstellung von Bachelorar
 Version 5.0 (31 August 2026)* and the *Prüfungsordnung 6.4 (1 July 2026)*. The guideline asks
 for the Word template: **ask your formal reviewer whether a LaTeX version is accepted.**
 
+Students: the [quick start in German](i18n/README.de.md#schnellstart-ohne-installation-overleaf)
+explains step by step how to write the thesis with this template, without prior knowledge.
+
+## Quick start without installing anything (Overleaf)
+
+For writing in the browser; nothing to install, no programming knowledge needed.
+
+1. Download the template: on the [latest release](https://github.com/Ollornog/fhs-pth-thesis/releases/latest)
+   the file `fhs-pth-thesis-v….zip`.
+2. Create a free account at [overleaf.com](https://www.overleaf.com).
+3. In Overleaf: **New Project** → **Upload Project** → choose the ZIP.
+4. Top left **Menu** → **Compiler**: choose **LuaLaTeX**. Main document: `thesis.tex`.
+5. Click the green **Recompile** button. The PDF appears on the right.
+6. Enter your name, title and date in `metadata.tex`, write in `chapters/01-introduction.tex` and the
+   following files. Snippets to copy (citations, tables, figures, abbreviations):
+   [cheat sheet](CHEATSHEET.md).
+7. References: in Zotero, right-click the collection → **Export Collection…** → format **BibLaTeX**,
+   upload the file to Overleaf as `references.bib` (replace the example).
+
+**Time limit:** Overleaf's free account stops compiling after 10 seconds. That is enough to start
+with; a finished thesis of 40 pages takes longer. Then ask whether the FH has an Overleaf licence,
+or continue on your own computer (next section).
+
+The word count is in Overleaf under **Logs and output files**: search for `words of running text`.
+
+## On your own computer
+
+For the whole thesis; compiles without a time limit.
+
+1. Install a TeX distribution and the editor TeXstudio:
+   Windows: [MiKTeX](https://miktex.org/download) · macOS: [MacTeX](https://www.tug.org/mactex/) ·
+   Linux: TeX Live from the package manager; editor: [TeXstudio](https://www.texstudio.org/).
+2. Unpack the ZIP into a folder.
+3. In TeXstudio: **Options** → **Configure TeXstudio** → **Build**: default compiler **LuaLaTeX**,
+   default bibliography tool **Biber**.
+4. Open `thesis.tex`, press **F5**. MiKTeX asks once whether to install missing packages: confirm.
+
+With your own installation `scripts/check-thesis.sh` also checks the requirements of the guideline
+(Linux and macOS; on Windows in Git Bash).
+
 ## What is implemented
 
 | Requirement | Source | Implementation |

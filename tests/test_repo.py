@@ -40,7 +40,7 @@ REQUIRED = [
     ".github/workflows/ci.yml", ".github/workflows/release.yml", ".github/dependabot.yml",
     "tests/_kit/hygiene.py", "tests/_kit/backlog.py", "tests/_kit/manifest.py",
     "scripts/_backlog.py", "backlog/README-KONVENTION.md", "tests/run_all.py", "tests/test_repo.py",
-    "docs/logo.png",
+    "docs/logo.png", "CHEATSHEET.md", "i18n/CHEATSHEET.de.md",
 ]
 missing = hygiene.pruefe_pflichtdateien(str(ROOT), REQUIRED)
 r.check(f"required files present ({len(REQUIRED)})", not missing, " | ".join(missing))
@@ -52,13 +52,17 @@ r.check("no private infrastructure", not treffer, " | ".join(sorted(set(treffer)
 # ---- Only neutral example addresses (plus the standards the docs cite)
 adressen = hygiene.pruefe_adressen(str(ROOT), FILES, POLICY, zusaetzliche_hosts=[
     r"keepachangelog\.com", r"semver\.org", r"(www\.)?contributor-covenant\.org",
-    r"img\.shields\.io"])
+    r"img\.shields\.io",
+    # tools named in the quick start for students
+    r"(www\.)?overleaf\.com", r"miktex\.org", r"(www\.)?tug\.org", r"(www\.)?texstudio\.org"])
 r.check("only neutral example addresses", not adressen, " | ".join(sorted(set(adressen))[:4]))
 blank = hygiene.pruefe_blanke_adressen(str(ROOT), FILES, POLICY,
                                        grundstock=["keepachangelog.com", "semver.org",
                                                    "contributor-covenant.org",
                                                    # named by the kit's Python matrix source
-                                                   "python.org", "devguide.python.org"])
+                                                   "python.org", "devguide.python.org",
+                                                   # quick start: where students write the thesis
+                                                   "overleaf.com"])
 r.check("no foreign host names without scheme", not blank, " | ".join(sorted(set(blank))[:4]))
 
 # ---- Version: the class and the CHANGELOG name the same SemVer version
@@ -85,7 +89,8 @@ selfhosted = hygiene.pruefe_kein_self_hosted_runner(str(ROOT), FILES)
 r.check("no self-hosted runner (public repository)", not selfhosted, " | ".join(selfhosted[:3]))
 kategorien = hygiene.pruefe_changelog_kategorien(str(ROOT), POLICY)
 r.check("CHANGELOG uses valid categories", not kategorien, " | ".join(kategorien[:2]))
-uebersetzung = hygiene.pruefe_uebersetzungs_struktur(str(ROOT), [("README.md", "i18n/README.de.md")])
+uebersetzung = hygiene.pruefe_uebersetzungs_struktur(str(ROOT), [("README.md", "i18n/README.de.md"),
+                                                                 ("CHEATSHEET.md", "i18n/CHEATSHEET.de.md")])
 r.check("i18n/README.de.md follows the structure of README.md", not uebersetzung,
         " | ".join(uebersetzung[:2]))
 _cip = hygiene.pruefe_kein_abbruch_auf_default_branch(str(ROOT), FILES)

@@ -16,7 +16,7 @@
 % License: MIT, see LICENSE.
 
 \NeedsTeXFormat{LaTeX2e}[2024/06/01]
-\ProvidesClass{fhs-pth-thesis}[2026/11/30 v0.4.0 Bachelor thesis, Physiotherapy, FH Salzburg (unofficial)]
+\ProvidesClass{fhs-pth-thesis}[2026/11/30 v0.5.0 Bachelor thesis, Physiotherapy, FH Salzburg (unofficial)]
 
 \RequirePackage{iftex}
 \RequireLuaTeX

@@ -22,7 +22,7 @@ r = Report("Template — build and layout")
 
 TEMPLATE_FILES = ["fhs-pth-thesis.cls", "thesis.tex", "abstract.tex", "metadata.tex",
                   "abbreviations.tex", "references.bib", "latexmkrc"]
-TEMPLATE_DIRS = ["chapters", "frontmatter", "appendix", "assets", "scripts"]
+TEMPLATE_DIRS = ["chapters", "frontmatter", "appendix", "assets", "figures", "scripts"]
 
 
 def copy_template(dest: Path) -> None:
@@ -66,7 +66,8 @@ with tempfile.TemporaryDirectory() as tmp:
     res = build(work)
     r.check("template builds (latexmk, LuaLaTeX + biber)", res.returncode == 0,
             res.stdout[-500:] + res.stderr[-500:])
-    build_dir = work / "build"
+    # outside a clone of the repository the output stays next to thesis.tex (Overleaf)
+    build_dir = work
     pdf = build_dir / "thesis.pdf"
     log = (build_dir / "thesis.log").read_text(encoding="utf-8", errors="replace") \
         if (build_dir / "thesis.log").exists() else ""
@@ -75,6 +76,8 @@ with tempfile.TemporaryDirectory() as tmp:
                 if re.search(r"warning", line, re.I) and "infwarerr" not in line]
     r.check("no warnings in the log", not warnings, " | ".join(warnings[:3]))
     r.check("no missing glyphs", "Missing character" not in log)
+    r.check("outside a clone the output stays next to thesis.tex (Overleaf)",
+            (work / "thesis.pdf").exists() and not (work / "build").exists())
     r.check("thesis has 13 pages", pdf.exists() and page_count(pdf) == 13,
             str(page_count(pdf)) if pdf.exists() else "no PDF")
     r.check("abstract PDF has 2 pages (one per language, LF 5.1)",
@@ -198,12 +201,12 @@ with tempfile.TemporaryDirectory() as tmp:
     copy_template(work)
     shutil.copy2(FIXTURES / "signature.png", work / "signature.png")
     res = build(work, "thesis.tex")
-    r.check("without \\signature the declaration has no image", images_on_page(work / "build" / "thesis.pdf", 2) == 0)
+    r.check("without \\signature the declaration has no image", images_on_page(work / "thesis.pdf", 2) == 0)
     with (work / "metadata.tex").open("a", encoding="utf-8") as fh:
         fh.write("\n\\signature{signature.png}\n")
     res = build(work, "thesis.tex")
     r.check("with \\signature the declaration shows the signature image",
-            res.returncode == 0 and images_on_page(work / "build" / "thesis.pdf", 2) == 1,
+            res.returncode == 0 and images_on_page(work / "thesis.pdf", 2) == 1,
             res.stdout[-300:])
 
 # landscapepage*: the landscape page follows the current page, the text fills it first
