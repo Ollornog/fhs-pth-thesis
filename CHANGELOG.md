@@ -6,9 +6,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Added
-- `\signature{file}`: optional image of the signature on the statutory declaration.
-
 ## [0.1.0] - 2026-11-30
 
 ### Added
@@ -27,4 +24,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `scripts/check-thesis.sh`: scope, number and kind of sources, sources in the results chapter,
   abstract length, missing glyphs, unresolved references, common ungendered forms, share of
   citations with page numbers.
+- `\signature{file}`: optional image of the signature on the statutory declaration.
 - Chapter skeleton with the guideline's hints, example bibliography, separate abstract PDF.
