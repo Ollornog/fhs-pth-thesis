@@ -140,6 +140,11 @@ with tempfile.TemporaryDirectory() as tmp:
     r.check("split table: second part 'Tabelle 2: … (Fortsetzung)', one list entry",
             "Tabelle 2: Ergebnisse der Studien (Fortsetzung)" in alltext
             and lot.count("Ergebnisse der Studien") == 1 and "Fortsetzung" not in lot)
+    # \prepost: the arrows of two rows line up
+    pp = pdftext_bbox(pdf, find_page(pdf, "Tabelle 2: Ergebnisse der Studien") or 1)
+    arrows = sorted(round(w[0], 1) for w in pp if w[4] == "→")
+    r.check("\\prepost values line up (arrows at the same position)",
+            len(arrows) >= 2 and abs(arrows[0] - arrows[-1]) < 0.3, str(arrows))
     acr = page_text(pdf, find_page(pdf, "Abkürzungsverzeichnis"))
     r.check("an abbreviation used only in a table is listed", "RCT: randomisierte kontrollierte Studie" in acr)
 

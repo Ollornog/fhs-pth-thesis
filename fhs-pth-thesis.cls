@@ -16,7 +16,7 @@
 % License: MIT, see LICENSE.
 
 \NeedsTeXFormat{LaTeX2e}[2024/06/01]
-\ProvidesClass{fhs-pth-thesis}[2026/11/30 v0.5.0 Bachelor thesis, Physiotherapy, FH Salzburg (unofficial)]
+\ProvidesClass{fhs-pth-thesis}[2026/11/30 v1.0.0 Bachelor thesis, Physiotherapy, FH Salzburg (unofficial)]
 
 \RequirePackage{iftex}
 \RequireLuaTeX
@@ -256,6 +256,12 @@
 % "(Fortsetzung)", no second entry in the list of tables. Put \tablenote only
 % below the last part.
 \NewDocumentCommand\continuedcaption{m}{\ContinuedFloat\caption[]{#1 (Fortsetzung)}}
+
+% Before-after values that line up in a table column (at least 4.1 cm at 10 pt):
+% \prepost{412}{516}{s}[+25] gives "412 → 516 s (+25 %)", numbers right-aligned.
+\NewDocumentCommand\prepost{m m m o}{%
+  \makebox[0.78cm][r]{#1}\,\textrightarrow\,\makebox[0.78cm][r]{#2}\,%
+  \makebox[0.42cm][l]{#3}\IfValueT{#4}{\makebox[1.55cm][r]{(#4\,\%)}}}
 
 % Note below a table, 9 pt: \tablenote{Text} prints "Anmerkung. Text".
 \NewDocumentCommand\tablenote{+m}{%

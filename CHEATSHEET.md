@@ -147,6 +147,12 @@ Danach geht der Text weiter.
   with `\continuedcaption{Merkmale der eingeschlossenen Studien}` instead of `\caption` (same
   number, "(Fortsetzung)" added). The note goes only below the last part.
 
+**Before-after values** that line up (column at least 4.1 cm):
+
+```latex
+\textcite{nybo_2016} & Zeitfahren & \prepost{412}{516}{s}[+25]\\   % 412 → 516 s (+25 %)
+```
+
 ## Text between tables and figures
 
 Tables and figures stand exactly where they are in the text. If one no longer fits on the page, it

@@ -2,7 +2,7 @@
 id: M-1
 type: Milestone
 title: 0.1.0 — first release of the template
-status: in-arbeit
+status: erledigt
 tags: [release]
 created: 2026-11-30
 ---

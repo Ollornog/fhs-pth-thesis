@@ -127,6 +127,7 @@ On Overleaf, set the compiler to LuaLaTeX. `scripts/check-thesis.sh` needs a loc
 | `\tablerowsep` | 3 pt space after a table row, keeps rows with several lines apart |
 | `L{3cm}` | table column with fixed width, left-aligned |
 | `\continuedcaption{…}` | second part of a split table: same number, "(Fortsetzung)", no second list entry |
+| `\prepost{412}{516}{s}[+25]` | before-after values that line up in a column: 412 → 516 s (+25 %) |
 | `\aiprompt{date}{AI}{link}{prompt}{result}` | AI documentation in the appendix (LF 2.2) |
 
 Refer to every table and figure in the text (`Abbildung~\ref{fig:…}`, labels start with `tab:`

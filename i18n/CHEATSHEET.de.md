@@ -148,6 +148,12 @@ Danach geht der Text weiter.
   Tabelle mit `\continuedcaption{Merkmale der eingeschlossenen Studien}` statt `\caption`
   (gleiche Nummer, Zusatz „(Fortsetzung)“). Die Anmerkung steht nur unter dem letzten Teil.
 
+**Vorher-Nachher-Werte**, die untereinander fluchten (Spalte mindestens 4,1 cm):
+
+```latex
+\textcite{nybo_2016} & Zeitfahren & \prepost{412}{516}{s}[+25]\\   % 412 → 516 s (+25 %)
+```
+
 ## Text zwischen Tabellen und Abbildungen
 
 Tabellen und Abbildungen stehen genau dort, wo sie im Text stehen. Passt eine nicht mehr auf die

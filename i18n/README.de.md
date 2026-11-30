@@ -128,6 +128,7 @@ Build.
 | `\tablerowsep` | 3 pt Abstand nach einer Tabellenzeile, hält mehrzeilige Zeilen auseinander |
 | `L{3cm}` | Tabellenspalte mit fester Breite, linksbündig |
 | `\continuedcaption{…}` | zweiter Teil einer geteilten Tabelle: gleiche Nummer, „(Fortsetzung)“, kein zweiter Verzeichniseintrag |
+| `\prepost{412}{516}{s}[+25]` | Vorher-Nachher-Werte, die in einer Spalte fluchten: 412 → 516 s (+25 %) |
 | `\aiprompt{Datum}{KI}{Link}{Prompt}{Ergebnis}` | KI-Dokumentation im Anhang (LF 2.2) |
 
 Jede Tabelle und Abbildung im Text erwähnen (`Abbildung~\ref{fig:…}`, Labels beginnen mit `tab:`

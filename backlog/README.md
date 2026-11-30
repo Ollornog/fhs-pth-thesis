@@ -7,7 +7,7 @@ Konventionen: [README-KONVENTION.md](README-KONVENTION.md).
 
 ## Meilensteine
 
-* ◐ **[M-1](M-1-first-release.md)** 0.1.0 — first release of the template — noch keine Aufgaben
+* ☑ **[M-1](M-1-first-release.md)** 0.1.0 — first release of the template — noch keine Aufgaben
 * ☐ **[M-2](M-2-review-and-extras.md)** 0.2.0 — acceptance by the programme and extras for literature reviews — 0/5 erledigt
 
 ## Aufgaben
