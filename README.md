@@ -38,6 +38,9 @@ or continue on your own computer (next section).
 
 The word count is in Overleaf under **Logs and output files**: search for `words of running text`.
 
+**Problems or questions?** Write to [www@ollornog.de](mailto:www@ollornog.de) or open an
+[issue](https://github.com/Ollornog/fhs-pth-thesis/issues).
+
 ## On your own computer
 
 For the whole thesis; compiles without a time limit.
@@ -122,6 +125,8 @@ On Overleaf, set the compiler to LuaLaTeX. `scripts/check-thesis.sh` needs a loc
 | `\tablefont` | compact table: 10 pt single-spaced, column gap 3 pt (`\tablefont[9]` is smaller, but deviates from the Word template's 10 pt) |
 | `\tablenote{…}` | "Anmerkung." below a table, 9 pt |
 | `\tablerowsep` | 3 pt space after a table row, keeps rows with several lines apart |
+| `L{3cm}` | table column with fixed width, left-aligned |
+| `\continuedcaption{…}` | second part of a split table: same number, "(Fortsetzung)", no second list entry |
 | `\aiprompt{date}{AI}{link}{prompt}{result}` | AI documentation in the appendix (LF 2.2) |
 
 Refer to every table and figure in the text (`Abbildung~\ref{fig:…}`, labels start with `tab:`
@@ -138,6 +143,23 @@ appendix, in landscape if needed.
 Citations: `\parencite[12]{key}` gives "(Author, 2024, S. 12)", `\parencite[12--14]{key}`
 "S. 12–14". biblatex-apa writes English titles in sentence case: protect proper nouns and
 abbreviations in the .bib file with braces, e.g. `title = {Heat training before the {Tour de France}}`.
+
+### Accompanying material and submission
+
+- `templates/screening-protocol.xlsx`: empty screening protocol for a literature review (search,
+  numbers for the PRISMA diagram, title/abstract screening, full texts).
+- `tools/example_figures.py`: draws the example figures (bar chart, PRISMA 2020) in black and white,
+  15.5 cm wide, Arial 10 pt; a model for own figures (Python with Pillow).
+- A tidy submission folder:
+
+```text
+Abgabe/
+├── Bachelorarbeit_<Nachname>.pdf        thesis (FHSYS, Turnitin, two printed copies)
+├── Abstract_<Nachname>.pdf              abstracts, uploaded separately (LF 5.1)
+├── Beiblatt_Zitierung_<Nachname>.pdf    citation supplement (Moodle, supervisor; LF 4.2.8)
+├── Screening-Protokoll.xlsx             literature review only
+└── Quellen/                             full texts, named after the citation
+```
 
 ### Word count
 

@@ -60,6 +60,21 @@ def near(a: float, b: float, tol: float = 0.6) -> bool:
     return abs(a - b) <= tol
 
 
+def page_text(pdf: Path, page: int) -> str:
+    return subprocess.run(["pdftotext", "-f", str(page), "-l", str(page), str(pdf), "-"],
+                          capture_output=True, text=True).stdout
+
+
+def find_page(pdf: Path, needle: str) -> int:
+    """First page whose text starts with (or, failing that, contains) needle; 0 if none."""
+    n = page_count(pdf)
+    texts = {p: page_text(pdf, p) for p in range(1, n + 1)}
+    for p, t in texts.items():
+        if t.lstrip().startswith(needle):
+            return p
+    return next((p for p, t in texts.items() if needle in t), 0)
+
+
 with tempfile.TemporaryDirectory() as tmp:
     work = Path(tmp)
     copy_template(work)
@@ -78,7 +93,7 @@ with tempfile.TemporaryDirectory() as tmp:
     r.check("no missing glyphs", "Missing character" not in log)
     r.check("outside a clone the output stays next to thesis.tex (Overleaf)",
             (work / "thesis.pdf").exists() and not (work / "build").exists())
-    r.check("thesis has 13 pages", pdf.exists() and page_count(pdf) == 13,
+    r.check("thesis has 15 pages", pdf.exists() and page_count(pdf) == 15,
             str(page_count(pdf)) if pdf.exists() else "no PDF")
     r.check("abstract PDF has 2 pages (one per language, LF 5.1)",
             page_count(build_dir / "abstract.pdf") == 2)
@@ -99,7 +114,8 @@ with tempfile.TemporaryDirectory() as tmp:
             not any(re.fullmatch(r"[IVX]+", w[4]) and w[1] > 780 for w in pdftext_bbox(pdf, 2)))
 
     # Page 6: first page of the main text (Arabic 1, LF 5.1)
-    p6 = pdftext_bbox(pdf, 6)
+    intro = find_page(pdf, "1 Einleitung")
+    p6 = pdftext_bbox(pdf, intro)
     r.check("introduction starts on Arabic page 1, number bottom right (Word)",
             any(w[4] == "1" and w[1] > 780 and near(w[2], 524.4, 1.0) for w in p6))
     lefts = sorted({round(w[0], 1) for w in p6 if w[1] < 780})
@@ -111,34 +127,43 @@ with tempfile.TemporaryDirectory() as tmp:
     r.check("body line pitch 18.95 pt = 1.5 lines at 11 pt (Word)",
             any(near(p, 18.95, 0.2) for p in pitches), str(pitches[:4]))
 
-    # \tablerowsep: rows of the example table are 17.25 pt (1.5 lines at 10 pt) + 3 pt apart
-    p7 = pdftext_bbox(pdf, 7)
-    row_a = [w[1] for w in p7 if w[4] == "Mustermann"]
+    # \tablerowsep: rows of a \tablefont table (10 pt single = 11.5 pt) are 3 pt further apart
+    p7 = pdftext_bbox(pdf, find_page(pdf, "Anhang"))
+    row_a = [w[1] for w in p7 if w[4] == "Example" and w[0] < 100]
     row_b = [w[1] for w in p7 if w[4] == "Beispiel" and w[0] < 100]
     gap = (row_b[-1] - row_a[0]) if row_a and row_b else 0
-    r.check("\\tablerowsep adds 3 pt between table rows", near(gap, 20.25, 0.6), f"{gap:.2f}")
+    r.check("\\tablerowsep adds 3 pt between table rows", near(gap, 14.5, 0.6), f"{gap:.2f}")
+
+    # \continuedcaption: same number with "(Fortsetzung)", one entry in the list of tables
+    alltext = "".join(page_text(pdf, p) for p in range(1, page_count(pdf) + 1))
+    lot = page_text(pdf, find_page(pdf, "Abbildungsverzeichnis"))
+    r.check("split table: second part 'Tabelle 2: … (Fortsetzung)', one list entry",
+            "Tabelle 2: Ergebnisse der Studien (Fortsetzung)" in alltext
+            and lot.count("Ergebnisse der Studien") == 1 and "Fortsetzung" not in lot)
+    acr = page_text(pdf, find_page(pdf, "Abkürzungsverzeichnis"))
+    r.check("an abbreviation used only in a table is listed", "RCT: randomisierte kontrollierte Studie" in acr)
 
     # Bibliography: hanging indent 0.5 cm (Word template comment) = 14.17 pt
-    bib = pdftext_bbox(pdf, 11)
+    bib = pdftext_bbox(pdf, find_page(pdf, "Literaturverzeichnis"))
     starts = sorted({round(w[0], 1) for w in bib if w[1] > 100 and w[1] < 780})
     r.check("bibliography has a hanging indent of 0.5 cm (Word comment)",
             len(starts) >= 2 and near(starts[0], 85.04, 1.0) and any(near(x, 85.04 + 14.17, 0.8) for x in starts),
             str(starts[:4]))
 
     # Lists: "Abbildung 1: Title" (Word)
-    lof = subprocess.run(["pdftotext", "-f", "9", "-l", "10", str(pdf), "-"],
-                         capture_output=True, text=True).stdout
+    lof = page_text(pdf, find_page(pdf, "Abbildungsverzeichnis")) + page_text(pdf, find_page(pdf, "Abkürzungsverzeichnis"))
     r.check("list of figures entry reads 'Abbildung 1: …' (Word)",
-            "Abbildung 1: Beispielabbildung" in lof, lof[:200])
+            "Abbildung 1: Studienauswahl nach PRISMA" in lof, lof[:200])
     r.check("list of abbreviations reads 'ID: long form' (Word)", "ROM: Range of Motion" in lof)
 
     # Landscape page in the appendix: real landscape page size, page number at the bottom
-    w12, h12 = page_size(pdf, 13)
+    land = find_page(pdf, "Vollständige Extraktionstabellen")
+    w12, h12 = page_size(pdf, land)
     r.check("landscape page is 297 x 210 mm", near(w12, 841.89, 1) and near(h12, 595.28, 1))
-    p12 = pdftext_bbox(pdf, 13)
+    p12 = pdftext_bbox(pdf, land)
     r.check("landscape page shows 'A' and the page number at its bottom (Word)",
             any(w[4] == "A" and w[1] > 520 for w in p12) and any(w[4] == "2" and w[1] > 520 for w in p12))
-    w11, h11 = page_size(pdf, 12)
+    w11, h11 = page_size(pdf, find_page(pdf, "Anhang"))
     r.check("appendix starts in portrait", near(w11, 595.28, 1))
 
     # Statutory declaration: wording of the examination regulations 6.4
@@ -178,12 +203,11 @@ with tempfile.TemporaryDirectory() as tmp:
     original = results.read_text(encoding="utf-8")
     chk = subprocess.run(["scripts/check-thesis.sh"], cwd=work, capture_output=True, text=True)
     r.check("all tables and figures of the template are referred to", "✅ Jede Tabelle" in chk.stdout)
-    results.write_text(original.replace("Tabelle~\\ref{tab:example}", "Tabelle"), encoding="utf-8")
+    results.write_text(original.replace("Tabelle~\\ref{tab:characteristics}", "Tabelle"), encoding="utf-8")
     chk = subprocess.run(["scripts/check-thesis.sh"], cwd=work, capture_output=True, text=True)
     r.check("a table without reference in the text is reported", "❌ Ohne Bezug" in chk.stdout
-            and "tab:example" in chk.stdout)
-    results.write_text(original.replace("\\begin{tabularx}", "\\tablefont[8]\n  \\begin{tabularx}"),
-                       encoding="utf-8")
+            and "tab:characteristics" in chk.stdout)
+    results.write_text(original.replace("\\tablefont\n", "\\tablefont[8]\n", 1), encoding="utf-8")
     chk = subprocess.run(["scripts/check-thesis.sh"], cwd=work, capture_output=True, text=True)
     r.check("a table font below 10 pt is reported as a deviation", "kleiner als 10 pt (8 pt)" in chk.stdout)
     results.write_text(original, encoding="utf-8")

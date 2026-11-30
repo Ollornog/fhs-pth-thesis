@@ -8,7 +8,7 @@ Konventionen: [README-KONVENTION.md](README-KONVENTION.md).
 ## Meilensteine
 
 * ◐ **[M-1](M-1-first-release.md)** 0.1.0 — first release of the template — noch keine Aufgaben
-* ☐ **[M-2](M-2-review-and-extras.md)** 0.2.0 — acceptance by the programme and extras for literature reviews — 0/4 erledigt
+* ☐ **[M-2](M-2-review-and-extras.md)** 0.2.0 — acceptance by the programme and extras for literature reviews — 0/5 erledigt
 
 ## Aufgaben
 
@@ -16,6 +16,7 @@ Konventionen: [README-KONVENTION.md](README-KONVENTION.md).
 * ☐ **[T-2](T-2-prisma-diagram.md)** PRISMA 2020 flow diagram as a LaTeX pattern · M-2
 * ☐ **[T-3](T-3-proper-noun-check.md)** Hint for proper nouns in English titles without braces · M-2
 * ☐ **[T-4](T-4-project-page.md)** Project page with example PDF and imprint · M-2
+* ☐ **[T-5](T-5-sparse-page-check.md)** Report pages of the main text that are mostly empty · M-2
 
 ## Entscheidungen (ADR)
 
