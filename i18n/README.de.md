@@ -87,8 +87,13 @@ Build.
 
 Jede Tabelle und Abbildung im Text erwähnen (`Abbildung~\ref{fig:…}`, Labels beginnen mit `tab:`
 oder `fig:`; prüft `scripts/check-thesis.sh`). Eine Querformatseite trägt nur ihre Tabelle; der Rest der letzten Querseite bleibt leer, der Text
-geht auf der nächsten Hochformatseite weiter. Hohe Abbildungen: `[!htb]` statt `[htbp]`, damit
-sie nicht allein auf einer Gleitseite landen.
+geht auf der nächsten Hochformatseite weiter.
+
+Tabellen und Abbildungen stehen genau dort, wo sie im Quelltext stehen, zwischen zwei Absätzen,
+wie es die Word-Vorlage verlangt (Platzierung `H` ist Standard; der Preis ist etwas Leerraum am
+Seitenende vor einer hohen Abbildung). `\begin{figure}[htbp]` lässt eine einzelne Abbildung
+wandern. Breite Tabellen lesen sich besser als mehrere schmale mit kurzen Zellen; die vollständige
+Extraktionstabelle gehört in den Anhang, dort bei Bedarf im Querformat.
 
 Zitieren: `\parencite[12]{key}` ergibt „(Autor, 2024, S. 12)“, `\parencite[12--14]{key}`
 „S. 12–14“. biblatex-apa setzt englische Titel in Satzschreibung: Eigennamen und Abkürzungen in

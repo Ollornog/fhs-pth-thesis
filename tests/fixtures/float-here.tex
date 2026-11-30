@@ -1,0 +1,14 @@
+% Fixture for tests/test_template.py: a figure without placement option stands
+% between the two paragraphs, not at the top of the page above the first one.
+\documentclass{fhs-pth-thesis}
+\begin{document}
+\mainmatter
+Vorabsatz.
+
+\begin{figure}
+  \rule{4cm}{2cm}
+  \caption{Abbildungstitel}
+\end{figure}
+
+Nachabsatz.
+\end{document}
