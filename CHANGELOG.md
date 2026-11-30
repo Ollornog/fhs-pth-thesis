@@ -6,6 +6,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- `\signature{file}`: optional image of the signature on the statutory declaration.
+
 ## [0.1.0] - 2026-11-30
 
 ### Added

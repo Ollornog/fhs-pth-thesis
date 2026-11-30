@@ -57,7 +57,10 @@ scripts/check-thesis.sh      # checks scope, sources, abstracts, gendering
 
 On Overleaf, set the compiler to LuaLaTeX. `scripts/check-thesis.sh` needs a local build.
 
-1. Enter title, name and supervisor in `metadata.tex`.
+1. Enter title, name, supervisor and date in `metadata.tex`. The date also dates the statutory
+   declaration. Optionally `\signature{assets/signature.png}` puts an image of your signature on
+   it (for the PDF upload; the examination regulations require a handwritten signature, so sign
+   the printed copies by hand).
 2. Write the chapters in `chapters/`, the abstracts in `frontmatter/`.
 3. Replace `references.bib` with your own export (e.g. Zotero with Better BibTeX, format
    BibLaTeX). Check every reference by hand (LF 5.4.1).

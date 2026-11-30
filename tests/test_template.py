@@ -150,6 +150,27 @@ with tempfile.TemporaryDirectory() as tmp:
     r.check("an ungendered form fails the gender check", "❌ Gendern" in chk.stdout)
     chapter.write_text(original, encoding="utf-8")
 
+def images_on_page(pdf: Path, page: int) -> int:
+    out = subprocess.run(["pdfimages", "-list", "-f", str(page), "-l", str(page), str(pdf)],
+                         capture_output=True, text=True, check=True).stdout
+    # one line per image; a soft mask (alpha channel) is listed as "smask" and not counted
+    return sum(1 for line in out.splitlines()[2:] if len(line.split()) > 2 and line.split()[2] == "image")
+
+
+# Signature image on the statutory declaration (optional, \\signature in metadata.tex)
+with tempfile.TemporaryDirectory() as tmp:
+    work = Path(tmp)
+    copy_template(work)
+    shutil.copy2(FIXTURES / "signature.png", work / "signature.png")
+    res = build(work, "thesis.tex")
+    r.check("without \\signature the declaration has no image", images_on_page(work / "build" / "thesis.pdf", 2) == 0)
+    with (work / "metadata.tex").open("a", encoding="utf-8") as fh:
+        fh.write("\n\\signature{signature.png}\n")
+    res = build(work, "thesis.tex")
+    r.check("with \\signature the declaration shows the signature image",
+            res.returncode == 0 and images_on_page(work / "build" / "thesis.pdf", 2) == 1,
+            res.stdout[-300:])
+
 # Word count: fixture with a known number of counted words
 with tempfile.TemporaryDirectory() as tmp:
     work = Path(tmp)

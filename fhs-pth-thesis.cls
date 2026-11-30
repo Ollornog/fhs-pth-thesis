@@ -332,6 +332,7 @@
 \newcommand*\fhs@programme{Studiengang Physiotherapie}
 \newcommand*\fhs@place{Salzburg}
 \newcommand*\fhs@date{\two@digits{\day}.\two@digits{\month}.\the\year}
+\newcommand*\fhs@signature{}
 \newcommand*\fhs@titleheader{}
 \newcommand*\fhs@titlefooter{}
 
@@ -346,6 +347,9 @@
 % Title page graphics of the Word template (FH logo banner at the top,
 % claim at the bottom). Not distributed with this template; extract them
 % from the Word template and set the paths here.
+% Optional image of the signature on the statutory declaration (for the PDF
+% upload); the printed copies are signed by hand (PO § 24 (8)).
+\newcommand*\signature[1]{\renewcommand*\fhs@signature{#1}}
 \newcommand*\titleheader[1]{\renewcommand*\fhs@titleheader{#1}}
 \newcommand*\titlefooter[1]{\renewcommand*\fhs@titlefooter{#1}}
 
@@ -423,7 +427,10 @@
   \vspace{2\baselineskip}\vspace{6pt}%
   % The declaration is dated with the date of the title page (same source).
   {\fhs@font{11}{12.65}\noindent
-    \makebox[9.84cm][l]{\fhs@date}\par
+    \makebox[9.84cm][l]{\fhs@date}%
+    \ifx\fhs@signature\@empty\else
+      \includegraphics[height=1.5cm, width=5cm, keepaspectratio]{\fhs@signature}%
+    \fi\par
     \vspace{4pt}\noindent
     \makebox[9.84cm][l]{\fhs@signatureline}\fhs@signatureline\par
     \vspace{6pt}\noindent

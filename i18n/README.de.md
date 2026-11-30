@@ -58,7 +58,10 @@ scripts/check-thesis.sh      # prüft Umfang, Quellen, Abstracts, Gendern
 Auf Overleaf als Compiler LuaLaTeX einstellen. `scripts/check-thesis.sh` braucht einen lokalen
 Build.
 
-1. Titel, Name und Betreuung in `metadata.tex` eintragen.
+1. Titel, Name, Betreuung und Datum in `metadata.tex` eintragen. Das Datum steht auch auf der
+   Eidesstattlichen Erklärung. Optional setzt `\signature{assets/signature.png}` ein Bild der
+   Unterschrift darauf (für den PDF-Upload; die Prüfungsordnung verlangt eine eigenhändige
+   Unterschrift, die gedruckten Exemplare also von Hand unterschreiben).
 2. Kapitel in `chapters/` schreiben, Zusammenfassung und Abstract in `frontmatter/`.
 3. `references.bib` durch den eigenen Export ersetzen (z. B. Zotero mit Better BibTeX, Format
    BibLaTeX). Jede Angabe von Hand prüfen (LF 5.4.1).
