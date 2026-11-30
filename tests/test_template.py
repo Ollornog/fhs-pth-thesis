@@ -108,6 +108,20 @@ with tempfile.TemporaryDirectory() as tmp:
     r.check("body line pitch 18.95 pt = 1.5 lines at 11 pt (Word)",
             any(near(p, 18.95, 0.2) for p in pitches), str(pitches[:4]))
 
+    # \tablerowsep: rows of the example table are 17.25 pt (1.5 lines at 10 pt) + 3 pt apart
+    p7 = pdftext_bbox(pdf, 7)
+    row_a = [w[1] for w in p7 if w[4] == "Mustermann"]
+    row_b = [w[1] for w in p7 if w[4] == "Beispiel" and w[0] < 100]
+    gap = (row_b[-1] - row_a[0]) if row_a and row_b else 0
+    r.check("\\tablerowsep adds 3 pt between table rows", near(gap, 20.25, 0.6), f"{gap:.2f}")
+
+    # Bibliography: hanging indent 0.5 cm (Word template comment) = 14.17 pt
+    bib = pdftext_bbox(pdf, 10)
+    starts = sorted({round(w[0], 1) for w in bib if w[1] > 100 and w[1] < 780})
+    r.check("bibliography has a hanging indent of 0.5 cm (Word comment)",
+            len(starts) >= 2 and near(starts[0], 85.04, 1.0) and any(near(x, 85.04 + 14.17, 0.8) for x in starts),
+            str(starts[:4]))
+
     # Lists: "Abbildung 1: Title" (Word)
     lof = subprocess.run(["pdftotext", "-f", "9", "-l", "9", str(pdf), "-"],
                          capture_output=True, text=True).stdout
@@ -149,6 +163,42 @@ with tempfile.TemporaryDirectory() as tmp:
     chk = subprocess.run(["scripts/check-thesis.sh"], cwd=work, capture_output=True, text=True)
     r.check("an ungendered form fails the gender check", "❌ Gendern" in chk.stdout)
     chapter.write_text(original, encoding="utf-8")
+
+    # Every table and figure must be referred to in the text (Word comment)
+    results = work / "chapters" / "04-results.tex"
+    original = results.read_text(encoding="utf-8")
+    chk = subprocess.run(["scripts/check-thesis.sh"], cwd=work, capture_output=True, text=True)
+    r.check("all tables and figures of the template are referred to", "✅ Jede Tabelle" in chk.stdout)
+    results.write_text(original.replace("Tabelle~\\ref{tab:example}", "Tabelle"), encoding="utf-8")
+    chk = subprocess.run(["scripts/check-thesis.sh"], cwd=work, capture_output=True, text=True)
+    r.check("a table without reference in the text is reported", "❌ Ohne Bezug" in chk.stdout
+            and "tab:example" in chk.stdout)
+    results.write_text(original.replace("\\begin{tabularx}", "\\tablefont[8]\n  \\begin{tabularx}"),
+                       encoding="utf-8")
+    chk = subprocess.run(["scripts/check-thesis.sh"], cwd=work, capture_output=True, text=True)
+    r.check("a table font below 10 pt is reported as a deviation", "kleiner als 10 pt (8 pt)" in chk.stdout)
+    results.write_text(original, encoding="utf-8")
+
+def images_on_page(pdf: Path, page: int) -> int:
+    out = subprocess.run(["pdfimages", "-list", "-f", str(page), "-l", str(page), str(pdf)],
+                         capture_output=True, text=True, check=True).stdout
+    # one line per image; a soft mask (alpha channel) is listed as "smask" and not counted
+    return sum(1 for line in out.splitlines()[2:] if len(line.split()) > 2 and line.split()[2] == "image")
+
+
+# Signature image on the statutory declaration (optional, \\signature in metadata.tex)
+with tempfile.TemporaryDirectory() as tmp:
+    work = Path(tmp)
+    copy_template(work)
+    shutil.copy2(FIXTURES / "signature.png", work / "signature.png")
+    res = build(work, "thesis.tex")
+    r.check("without \\signature the declaration has no image", images_on_page(work / "build" / "thesis.pdf", 2) == 0)
+    with (work / "metadata.tex").open("a", encoding="utf-8") as fh:
+        fh.write("\n\\signature{signature.png}\n")
+    res = build(work, "thesis.tex")
+    r.check("with \\signature the declaration shows the signature image",
+            res.returncode == 0 and images_on_page(work / "build" / "thesis.pdf", 2) == 1,
+            res.stdout[-300:])
 
 # Word count: fixture with a known number of counted words
 with tempfile.TemporaryDirectory() as tmp:

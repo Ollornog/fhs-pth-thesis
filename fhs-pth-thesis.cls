@@ -26,11 +26,6 @@
 % scripts/check-thesis.sh for the minimum number of sources.
 \DeclareOption{literature}{}
 \DeclareOption{empirical}{}
-% Bibliography: hanging indent of 1.27 cm as required by APA 7 (LF 5.4.1;
-% the guideline's own bibliography uses one). flatbib: flush entries like
-% the sample entries of the Word template.
-\newcommand*\fhs@bibhang{1.27cm}
-\DeclareOption{flatbib}{\renewcommand*\fhs@bibhang{0pt}}
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{scrreprt}}
 \ProcessOptions\relax
 
@@ -202,12 +197,20 @@
 \captionsetup[figure]{position=below}
 \captionsetup[table]{position=above}
 \newif\iffhs@tablefont
-\AddToHook{env/table/begin}{\fhs@font{10}{17.25}}
+% Word template comments: tables and figures centred on the page, font in
+% tables 10 pt. LaTeX resets the font at the start of every float
+% (\@floatboxreset), so the table font is set there, after the reset.
+\def\fhs@tabletype{table}
+\g@addto@macro\@floatboxreset{%
+  \centering
+  \ifx\@captype\fhs@tabletype\fhs@font{10}{17.25}\fi}
 \AddToHook{env/longtable/begin}{\iffhs@tablefont\else\fhs@font{10}{17.25}\fi}
 
-% Smaller font for wide tables: \tablefont[<size>] (default 8 pt, single
-% line spacing, column gap 3 pt), used at the start of a table.
-\NewDocumentCommand\tablefont{O{8}}{%
+% Compact tables: \tablefont[<size>] sets single line spacing and a column gap
+% of 3 pt; default 10 pt as required by the Word template ("Schriftgröße in
+% Tabellen: 10 Punkte"). A smaller size deviates from the template and is
+% reported by scripts/check-thesis.sh.
+\NewDocumentCommand\tablefont{O{10}}{%
   \fhs@font{#1}{\fpeval{1.15*#1}pt}\setlength{\tabcolsep}{3pt}%
   \fhs@tablefonttrue}
 
@@ -218,6 +221,11 @@
   \noindent\hspace*{1.27cm}%
   \parbox{\dimexpr\linewidth-2.54cm\relax}{\enquote{#1}}\par
   \addvspace{12pt}}
+
+% Space between table rows, so that rows with several lines stay apart:
+% \tablerowsep after a row (booktabs \addlinespace, 3 pt). Neither the guideline
+% nor the Word template regulate this; it is a readability aid.
+\newcommand*\tablerowsep{\addlinespace[3pt]}
 
 % Note below a table, 9 pt: \tablenote{Text} prints "Anmerkung. Text".
 \NewDocumentCommand\tablenote{+m}{%
@@ -232,9 +240,9 @@
   \def\@oddfoot{\fhs@nocounthere\fhs@font{10}{11.5}%
     \iffhs@inappendix\textbf{A}\fi\hfill\thepage}%
   \let\@evenfoot\@oddfoot}
-% LaTeX longtable: captions and table flush with the text width
+% longtable: centred on the page (Word comment), caption as wide as the text
 \AddToHook{env/longtable/begin}{%
-  \setlength{\LTcapwidth}{\linewidth}\setlength{\LTleft}{0pt}%
+  \setlength{\LTcapwidth}{\linewidth}\setlength{\LTleft}{\fill}%
   \setlength{\LTright}{\fill}}
 
 % Landscape pages for wide tables (Word: landscape section, margins
@@ -290,11 +298,11 @@
 % Disambiguation such as "Racinais, Alonso, et al., 2015" is automatic.
 \DeclareLanguageMapping{naustrian}{naustrian-apa}
 % Bibliography (Word "Literaturverzeichnis"): 10 pt, single, ragged right,
-% one blank line between entries; hanging indent 1.27 cm (APA 7), class
-% option flatbib for flush entries.
+% one blank line between entries; hanging indent 0.5 cm (comment in the
+% Word template: "Absatz hängend mit einem Einzug von 0,5 cm").
 \AtBeginBibliography{\fhs@font{10}{11.5}\raggedright}
 \setlength{\bibitemsep}{11.5pt}
-\setlength{\bibhang}{\fhs@bibhang}
+\setlength{\bibhang}{0.5cm}
 \setcounter{biburlnumpenalty}{9000}
 \setcounter{biburlucpenalty}{9000}
 \setcounter{biburllcpenalty}{9000}
@@ -319,6 +327,7 @@
   list/heading=addchap,
   list/name=Abkürzungsverzeichnis,
   list/display=used,
+  list/sort=true,          % alphabetical (Word template comment)
 }
 
 \hypersetup{hidelinks, pdfdisplaydoctitle=true, hypertexnames=false}
@@ -332,6 +341,7 @@
 \newcommand*\fhs@programme{Studiengang Physiotherapie}
 \newcommand*\fhs@place{Salzburg}
 \newcommand*\fhs@date{\two@digits{\day}.\two@digits{\month}.\the\year}
+\newcommand*\fhs@signature{}
 \newcommand*\fhs@titleheader{}
 \newcommand*\fhs@titlefooter{}
 
@@ -346,6 +356,9 @@
 % Title page graphics of the Word template (FH logo banner at the top,
 % claim at the bottom). Not distributed with this template; extract them
 % from the Word template and set the paths here.
+% Optional image of the signature on the statutory declaration (for the PDF
+% upload); the printed copies are signed by hand (PO § 24 (8)).
+\newcommand*\signature[1]{\renewcommand*\fhs@signature{#1}}
 \newcommand*\titleheader[1]{\renewcommand*\fhs@titleheader{#1}}
 \newcommand*\titlefooter[1]{\renewcommand*\fhs@titlefooter{#1}}
 
@@ -423,7 +436,10 @@
   \vspace{2\baselineskip}\vspace{6pt}%
   % The declaration is dated with the date of the title page (same source).
   {\fhs@font{11}{12.65}\noindent
-    \makebox[9.84cm][l]{\fhs@date}\par
+    \makebox[9.84cm][l]{\fhs@date}%
+    \ifx\fhs@signature\@empty\else
+      \includegraphics[height=1.5cm, width=5cm, keepaspectratio]{\fhs@signature}%
+    \fi\par
     \vspace{4pt}\noindent
     \makebox[9.84cm][l]{\fhs@signatureline}\fhs@signatureline\par
     \vspace{6pt}\noindent

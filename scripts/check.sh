@@ -15,7 +15,7 @@ if grund="$(scripts/_nur_text.sh)"; then
 fi
 echo "$grund"
 
-for tool in lualatex biber latexmk python3 pdftotext pdffonts pdfinfo; do
+for tool in lualatex biber latexmk python3 pdftotext pdffonts pdfinfo pdfimages; do
   command -v "$tool" >/dev/null || { echo "✗ $tool not found" >&2; exit 1; }
 done
 

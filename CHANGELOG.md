@@ -15,13 +15,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   lists, bibliography, appendix footer); order of parts and page numbering per guideline v5.0;
   wording of the statutory declaration per examination regulations 6.4, dated with the date
   of the title page.
-- APA 7 citations with biblatex-apa in Austrian German, hanging indent in the bibliography
-  (class option `flatbib` for flush entries).
+- APA 7 citations with biblatex-apa in Austrian German, hanging indent of 0.5 cm in the
+  bibliography; tables and figures centred, font in tables 10 pt, abbreviations alphabetical
+  (rules from the comments of the Word template).
 - Word count of the running text while typesetting (LuaTeX), including citations, without
   headings, tables, captions and landscape pages.
-- Landscape pages (`landscapepage`), `\tablefont`, `\tablenote`, `\researchquestion`,
+- Landscape pages (`landscapepage`), `\tablefont`, `\tablenote`, `\tablerowsep`, `\researchquestion`,
   `\shortquote`, `longquote`, `\aiprompt`, abstract pages with one-page check.
 - `scripts/check-thesis.sh`: scope, number and kind of sources, sources in the results chapter,
-  abstract length, missing glyphs, unresolved references, common ungendered forms, share of
-  citations with page numbers.
+  abstract length, missing glyphs, unresolved references, common ungendered forms, tables and
+  figures without reference in the text, table font below 10 pt, share of citations with page
+  numbers.
+- `\signature{file}`: optional image of the signature on the statutory declaration.
 - Chapter skeleton with the guideline's hints, example bibliography, separate abstract PDF.

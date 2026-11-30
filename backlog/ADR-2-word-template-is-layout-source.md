@@ -12,7 +12,7 @@ regulations give no typographic values. A thesis document built with the Word te
 sections with different margins: title page and main text left 3 cm, right/top/bottom 2.5 cm;
 front matter and appendix left 2.5 cm, bottom 2 cm.
 
-**Choice:** All values come from the styles of the Word template (measured, named "Word" in the
+**Choice:** All values come from the styles and comments of the Word template (ADR-5) (measured, named "Word" in the
 class). The margins are left 3 cm and 2.5 cm otherwise on all pages. The deviating sections have
 exactly Word's default margins for German (2.5/2.5/2.0/2.5 cm), which points to sections inserted
 later with the defaults, not to a decision of the template. 3 cm on the left also leaves room for

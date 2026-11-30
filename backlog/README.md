@@ -21,5 +21,6 @@ Konventionen: [README-KONVENTION.md](README-KONVENTION.md).
 
 * ☑ **[ADR-1](ADR-1-lualatex-arial-metrics.md)** LuaLaTeX with Arial, otherwise the metric-identical Arimo
 * ☑ **[ADR-2](ADR-2-word-template-is-layout-source.md)** The official Word template is the source of the layout; margins left 3 cm throughout
-* ☑ **[ADR-3](ADR-3-hanging-indent-bibliography.md)** Bibliography with APA hanging indent, flush entries as an option
+* ✗ **[ADR-3](ADR-3-hanging-indent-bibliography.md)** Bibliography with APA hanging indent, flush entries as an option · abgelöst durch ADR-5
 * ☑ **[ADR-4](ADR-4-word-count-while-typesetting.md)** Count the words of the running text while typesetting
+* ☑ **[ADR-5](ADR-5-word-template-comments.md)** The comments of the Word template are binding format rules
