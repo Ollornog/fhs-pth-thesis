@@ -6,6 +6,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-01
+
+### Added
+- `scripts/check-thesis.sh` reports a heading directly followed by a subheading; the example
+  chapters have an introductory paragraph after each chapter heading, the cheat sheet says so.
+
+### Fixed
+- Overleaf: with the default compiler pdfLaTeX the build stopped with "Emergency stop". The
+  latexmkrc now runs LuaLaTeX for pdfLaTeX, too; plain pdfLaTeX stops with a message that names
+  the compiler setting.
+
 ## [1.0.0] - 2026-12-01
 
 First stable version: structure and design checked against a finished literature review of the

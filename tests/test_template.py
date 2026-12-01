@@ -203,6 +203,16 @@ with tempfile.TemporaryDirectory() as tmp:
     r.check("an ungendered form fails the gender check", "❌ Gendern" in chk.stdout)
     chapter.write_text(original, encoding="utf-8")
 
+    # A heading directly followed by a subheading is reported (PO 2026-12-01)
+    r.check("headings of the template have text before their subheadings", "✅ Nach jeder Überschrift" in chk.stdout)
+    chapter.write_text(original + "\n\\section{Ohne Einleitung}\n\\label{sec:x}\n% Kommentar\n\n"
+                       "\\subsection{Direkt danach}\nText.\n", encoding="utf-8")
+    chk = subprocess.run(["scripts/check-thesis.sh"], cwd=work, capture_output=True, text=True)
+    r.check("a heading directly followed by a subheading is reported",
+            "❌ Überschrift direkt gefolgt" in chk.stdout and "05-discussion.tex" in chk.stdout, chk.stdout[-300:])
+    chapter.write_text(original, encoding="utf-8")
+    chk = subprocess.run(["scripts/check-thesis.sh"], cwd=work, capture_output=True, text=True)
+
     # Every table and figure must be referred to in the text (Word comment)
     results = work / "chapters" / "04-results.tex"
     original = results.read_text(encoding="utf-8")
@@ -337,6 +347,23 @@ with tempfile.TemporaryDirectory() as tmp:
         page_count(work / "widow.pdf") >= 2 else []
     r.check("no single last line of a paragraph at the top of a page",
             sum(1 for w in p2 if w.startswith("Zeile")) >= 2, str(p2))
+
+# Overleaf's default compiler is pdfLaTeX ("latexmk -pdf"): latexmkrc runs LuaLaTeX anyway
+with tempfile.TemporaryDirectory() as tmp:
+    work = Path(tmp)
+    copy_template(work)
+    res = subprocess.run(["latexmk", "-pdf", "thesis.tex"], cwd=work, capture_output=True, text=True)
+    fonts = subprocess.run(["pdffonts", str(work / "thesis.pdf")], capture_output=True, text=True).stdout \
+        if (work / "thesis.pdf").exists() else ""
+    r.check("with pdfLaTeX selected (Overleaf default) the template still builds with LuaLaTeX",
+            res.returncode == 0 and ("Arimo" in fonts or "Arial" in fonts), res.stdout[-300:])
+    # without the latexmkrc, pdfLaTeX stops with a message that names the fix
+    (work / "latexmkrc").unlink()
+    res = subprocess.run(["pdflatex", "-interaction=nonstopmode", "thesis.tex"], cwd=work,
+                         capture_output=True, text=True)
+    r.check("plain pdfLaTeX stops with a message naming the compiler setting",
+            res.returncode != 0 and "Compiler must be LuaLaTeX" in (work / "thesis.log").read_text(
+                encoding="utf-8", errors="replace"))
 
 # Word count: fixture with a known number of counted words
 with tempfile.TemporaryDirectory() as tmp:

@@ -24,6 +24,9 @@ Alles hier kann man kopieren und an der passenden Stelle in die Kapiteldateien
 \subsubsection{Messung}       % 1.1.1.1 (nicht im Inhaltsverzeichnis)
 ```
 
+Zwischen einer Überschrift und der ersten Unterüberschrift steht immer ein einleitender Absatz
+(zwei, drei Sätze: was das Kapitel der Reihe nach behandelt). `scripts/check-thesis.sh` prüft das.
+
 ## Zitieren (APA)
 
 Der Schlüssel (`racinais_2015`) steht in `references.bib`, bei Zotero-Export in der ersten Zeile
