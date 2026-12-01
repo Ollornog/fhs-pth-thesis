@@ -24,6 +24,9 @@ Replace the placeholders in `<…>`. The example text in the snippets is German,
 \subsubsection{Messung}       % 1.1.1.1 (nicht im Inhaltsverzeichnis)
 ```
 
+Between a heading and its first subheading there is always an introductory paragraph (two or three
+sentences on what the chapter covers in turn). `scripts/check-thesis.sh` checks it.
+
 ## Citing (APA)
 
 The key (`racinais_2015`) is in `references.bib`, in the first line of an entry exported from Zotero.

@@ -16,10 +16,18 @@
 % License: MIT, see LICENSE.
 
 \NeedsTeXFormat{LaTeX2e}[2024/06/01]
-\ProvidesClass{fhs-pth-thesis}[2026/11/30 v1.0.0 Bachelor thesis, Physiotherapy, FH Salzburg (unofficial)]
+\ProvidesClass{fhs-pth-thesis}[2026/12/01 v1.1.0 Bachelor thesis, Physiotherapy, FH Salzburg (unofficial)]
 
 \RequirePackage{iftex}
-\RequireLuaTeX
+% LuaLaTeX is required. A clear message instead of the bare "Emergency stop" of
+% \RequireLuaTeX, because the usual cause is the compiler setting on Overleaf.
+\ifluatex\else
+  \ClassError{fhs-pth-thesis}{%
+    Compiler must be LuaLaTeX. Overleaf: Menu > Compiler > LuaLaTeX.\MessageBreak
+    Der Compiler muss LuaLaTeX sein. Overleaf: Menu > Compiler > LuaLaTeX}{%
+    The template uses fontspec and LuaTeX features (word count, fonts).}%
+  \expandafter\stop
+\fi
 
 % ---------------------------------------------------------------- options --
 % literature (default, LF 3.2) or empirical (exception, LF 3.2); read by

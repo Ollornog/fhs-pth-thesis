@@ -24,7 +24,8 @@ Zum Schreiben im Browser; nichts installieren, keine Programmierkenntnisse nöti
 1. **[Vorlage herunterladen (ZIP)](https://github.com/Ollornog/fhs-pth-thesis/releases/latest/download/fhs-pth-thesis.zip)**: alles in einer Datei, nicht entpacken.
 2. **[Overleaf öffnen](https://www.overleaf.com/project)** und anmelden (ein kostenloses Konto reicht).
 3. **New Project** → **Upload Project** → die heruntergeladene `fhs-pth-thesis.zip` auswählen.
-4. Links oben **Menu** → **Compiler**: **LuaLaTeX** einstellen. Main document: `thesis.tex`.
+4. Links oben **Menu** → **Compiler**: **LuaLaTeX** einstellen (vergessen? Die Vorlage nimmt es
+   trotzdem). Main document: `thesis.tex`.
 5. Grünen Knopf **Recompile** drücken. Rechts erscheint das PDF.
 6. Name, Titel und Datum in `metadata.tex` eintragen, in `chapters/01-introduction.tex` und den
    folgenden Dateien schreiben. Textbausteine zum Kopieren (Zitate, Tabellen, Abbildungen,

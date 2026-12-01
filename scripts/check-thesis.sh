@@ -119,6 +119,27 @@ else
   bad "Ohne Bezug im Text (Formatvorlage): ${unref[*]}"
 fi
 
+# 9b. A heading is followed by text before the next lower heading (PO 2026-12-01):
+#     "3 Theoretischer Hintergrund" directly followed by "3.1 ..." is a fault.
+headings_bad=$(awk '
+  FNR == 1 { last = -1 }
+  /^[[:space:]]*%/ || /^[[:space:]]*$/ { next }
+  { line = $0; sub(/%.*/, "", line) }
+  match(line, /^[[:space:]]*\\(chapter|section|subsection|subsubsection)\*?[\[{]/) {
+    cmd = substr(line, RSTART, RLENGTH); gsub(/[^a-z]/, "", cmd)
+    lvl = (cmd == "chapter") ? 0 : (cmd == "section") ? 1 : (cmd == "subsection") ? 2 : 3
+    if (last >= 0 && lvl > last) print FILENAME ":" FNR
+    last = lvl; next
+  }
+  line ~ /^[[:space:]]*\\label\{[^}]*\}[[:space:]]*$/ { next }
+  { last = -1 }
+' chapters/*.tex)
+if [[ -z "$headings_bad" ]]; then
+  ok "Nach jeder Überschrift folgt Text vor der nächsten Unterüberschrift"
+else
+  bad "Überschrift direkt gefolgt von einer Unterüberschrift (einleitenden Absatz schreiben): $(paste -sd' ' <<<"$headings_bad")"
+fi
+
 # 10. Font size in tables: 10 pt (Word template comment); a smaller \tablefont is a
 #     deviation: information only.
 small=$(cat chapters/*.tex appendix/*.tex | grep -v '^\s*%' | grep -oP '\\tablefont\[\K[0-9.]+(?=\])' \
