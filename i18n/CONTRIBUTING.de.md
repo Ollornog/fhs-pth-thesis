@@ -13,7 +13,9 @@ Prüfungsordnung oder die Word-Formatvorlage ändern.
    Ein Wert ohne Quelle ist geraten.
 2. **Tests gehören zur Änderung.** Wer Layout oder Prüfungen ändert, ändert im selben Commit einen
    Test. Doku und `CHANGELOG.md` gehen mit.
-3. **Die Suite ist wiederholbar.** `./scripts/check.sh` zweimal laufen lassen, beide Läufe grün.
+3. **Die Suite ist wiederholbar.** Derselbe Commit gibt dieselbe Antwort: Der Workflow
+   `nightly-repeat` fährt die volle Suite jede Nacht mit neuen Commits zweimal auf `main` und ist
+   rot, wenn die beiden Läufe abweichen.
 4. **Keine personenbezogenen Daten.** Keine Namen von Studierenden oder Betreuenden, keine echten
    Arbeiten. Beispielinhalte sind Platzhaltertext und erfundene Quellen.
 
@@ -32,6 +34,14 @@ git push -u origin meine-aenderung
 ```
 
 Voraussetzungen: TeX Live 2026 mit LuaLaTeX und biber, Python 3, poppler-utils (`pdftotext`).
+
+## KI-Assistenten
+
+`AGENTS.md` und `CLAUDE.md` im Wurzelordner sind für Studierende, die ihre Arbeit mit der Vorlage
+schreiben; sie kommen ins Release-ZIP (`.github/release_files`). Die Arbeit am Repository
+beschreiben sie nicht. Ein KI-Assistent, der die Vorlage ändert, folgt stattdessen dieser
+Anleitung: Tests im selben Commit, `./scripts/check.sh` grün, Doku und `CHANGELOG.md` mit der
+Änderung.
 
 ## Stil
 

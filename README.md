@@ -57,6 +57,26 @@ For the whole thesis; compiles without a time limit.
 With your own installation `scripts/check-thesis.sh` also checks the requirements of the guideline
 (Linux and macOS; on Windows in Git Bash).
 
+Step by step per operating system, mostly without admin rights, with VS Code as an alternative
+editor and the typical errors: [local installation guide](docs/local-install.md).
+
+## Local installation with an AI assistant
+
+AI tools that can run commands on your computer (Claude Code, Codex, Cursor, GitHub Copilot in
+agent mode and others) can do the installation with you. Unpack the ZIP, open the tool in that
+folder and paste:
+
+```text
+Read docs/local-install.md and set this up for my system. Ask before every installation step,
+avoid admin rights where possible, and finish by building thesis.tex as a test.
+```
+
+A chat in the browser cannot install anything; there the same prompt walks you through the guide
+step by step. For writing with such a tool the ZIP contains `AGENTS.md` (read by most tools
+automatically; `CLAUDE.md` points to it): it explains the folder, the build and the rules for
+citing. The responsibility for the text stays with you: follow the rules of FH Salzburg on AI use
+and document every AI tool in the appendix (`\aiprompt`, LF 2.2).
+
 ## What is implemented
 
 | Requirement | Source | Implementation |
@@ -93,8 +113,9 @@ this programme only.
 
 Requirements: TeX Live 2026 (or Overleaf) with LuaLaTeX and biber.
 
-For your own thesis, take the ZIP of the latest release: it contains only the template and
-`scripts/check-thesis.sh`. The other files in `scripts/` and `tests/` of the repository are for
+For your own thesis, take the ZIP of the latest release: it contains only the template,
+`scripts/check-thesis.sh`, the guides for students and `AGENTS.md` for AI tools (list:
+`.github/release_files`). The other files in `scripts/` and `tests/` of the repository are for
 developing the template.
 
 ```sh

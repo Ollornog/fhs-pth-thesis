@@ -58,6 +58,27 @@ Für die ganze Arbeit; kompiliert ohne Zeitlimit.
 Mit eigener Installation prüft `scripts/check-thesis.sh` zusätzlich die Vorgaben des Leitfadens
 (Linux und macOS; unter Windows in der Git Bash).
 
+Schritt für Schritt je Betriebssystem, meist ohne Administratorrechte, mit VS Code als
+Editor-Alternative und den typischen Fehlern: [Anleitung zur lokalen Installation](local-install.de.md).
+
+## Lokale Installation mit einem KI-Assistenten
+
+KI-Werkzeuge, die Befehle auf deinem Rechner ausführen können (Claude Code, Codex, Cursor, GitHub
+Copilot im Agent-Modus und andere), können die Installation mit dir zusammen erledigen. Das ZIP
+entpacken, das Werkzeug in diesem Ordner öffnen und einfügen:
+
+```text
+Lies i18n/local-install.de.md und richte das für mein System ein. Frag vor jedem
+Installationsschritt nach, vermeide Administratorrechte, wo es geht, und baue zum Schluss
+thesis.tex als Test.
+```
+
+Ein Chat im Browser kann nichts installieren; dort führt derselbe Prompt Schritt für Schritt durch
+die Anleitung. Für das Schreiben mit so einem Werkzeug liegt im ZIP `AGENTS.md` (die meisten
+Werkzeuge lesen sie von selbst; `CLAUDE.md` verweist darauf): Sie erklärt den Ordner, den Bau und
+die Regeln fürs Zitieren. Die Verantwortung für den Text bleibt bei dir: Halte dich an die Regeln
+der FH Salzburg zur KI-Nutzung und dokumentiere jedes KI-Werkzeug im Anhang (`\aiprompt`, LF 2.2).
+
 ## Was umgesetzt ist
 
 | Vorgabe | Quelle | Umsetzung |
@@ -93,8 +114,9 @@ Studiengangs gedacht.
 
 Voraussetzung: TeX Live 2026 (oder Overleaf) mit LuaLaTeX und biber.
 
-Für die eigene Arbeit das ZIP des neuesten Releases nehmen: Es enthält nur die Vorlage und
-`scripts/check-thesis.sh`. Die übrigen Dateien in `scripts/` und `tests/` des Repos dienen der
+Für die eigene Arbeit das ZIP des neuesten Releases nehmen: Es enthält nur die Vorlage,
+`scripts/check-thesis.sh`, die Anleitungen für Studierende und `AGENTS.md` für KI-Werkzeuge (Liste:
+`.github/release_files`). Die übrigen Dateien in `scripts/` und `tests/` des Repos dienen der
 Entwicklung der Vorlage.
 
 ```sh

@@ -6,6 +6,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-08
+
+### Added
+- `docs/local-install.md` (German: `i18n/local-install.de.md`): local installation per operating
+  system, mostly without admin rights (MiKTeX per user, TeX Live in the home folder), TeXstudio or
+  VS Code with LaTeX Workshop, font, Zotero with Better BibTeX, first test run, typical errors.
+- `AGENTS.md` (and `CLAUDE.md`, which imports it) for students who write with an AI tool that has
+  file access: folder layout, build and check, what never changes, citing only with keys from
+  `references.bib`, abbreviations and appendix through the class, AI documentation (LF 2.2).
+  Both are in the release ZIP, together with the installation guides.
+- README: "Local installation with an AI assistant" with a prompt to copy.
+- Workflow `nightly-repeat`: runs the full suite twice on `main` every night with new commits
+  (red if the runs differ); `ci.yml` can be called for it.
+- `tests/test_docs.py`: the release ZIP contains the files for students, the files, scripts,
+  options and class commands the guides name exist, the tlmgr list matches `.github/tl_packages`,
+  relative links and anchors resolve.
+
+### Changed
+- The file list of the release ZIP is `.github/release_files`; the release checks that
+  `AGENTS.md` and `CLAUDE.md` are in the ZIP.
+
 ## [1.1.0] - 2026-12-01
 
 ### Added

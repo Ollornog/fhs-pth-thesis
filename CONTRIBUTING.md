@@ -13,7 +13,9 @@ the examination regulations or the official Word template change.
    A value without a source is a guess.
 2. **Tests belong to the change.** If you change the layout or the checks, change a test in the
    same commit. Documentation and `CHANGELOG.md` move with it.
-3. **The suite must be repeatable.** Run `./scripts/check.sh` twice; both runs must be green.
+3. **The suite must be repeatable.** The same commit gives the same answer: the workflow
+   `nightly-repeat` runs the full suite twice on `main` every night with new commits and is red if
+   the two runs differ.
 4. **No personal data.** No names of students or supervisors, no real theses. Example content is
    placeholder text and fictitious references.
 
@@ -31,6 +33,13 @@ git push -u origin my-change
 ```
 
 Requirements: TeX Live 2026 with LuaLaTeX and biber, Python 3, poppler-utils (`pdftotext`).
+
+## AI assistants
+
+`AGENTS.md` and `CLAUDE.md` in the root are for students who write their thesis with the template;
+they go into the release ZIP (`.github/release_files`). They do not describe work on the repository.
+An AI assistant that changes the template follows this guide instead: tests in the same commit,
+`./scripts/check.sh` green, documentation and `CHANGELOG.md` along with the change.
 
 ## Style
 

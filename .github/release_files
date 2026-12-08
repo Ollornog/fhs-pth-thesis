@@ -1,0 +1,28 @@
+# Files and folders of the release ZIP (the template for students and Overleaf), one per line.
+# Read by .github/workflows/release.yml; tests/test_docs.py checks that every path exists and
+# that the files for students are listed. Development files (tests/, backlog/, CI) stay out.
+fhs-pth-thesis.cls
+thesis.tex
+abstract.tex
+metadata.tex
+abbreviations.tex
+references.bib
+latexmkrc
+chapters
+frontmatter
+appendix
+assets
+figures
+scripts/check-thesis.sh
+LICENSE
+README.md
+i18n/README.de.md
+CHEATSHEET.md
+i18n/CHEATSHEET.de.md
+docs/local-install.md
+i18n/local-install.de.md
+docs/logo.png
+AGENTS.md
+CLAUDE.md
+templates
+tools/example_figures.py

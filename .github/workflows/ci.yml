@@ -6,13 +6,16 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  # nightly-repeat.yml calls this workflow twice on main to find flaky tests.
+  workflow_call:
 
 permissions:
   contents: read
 
 concurrency:
   # Never cancel runs on main: a cancelled main commit has no required check afterwards.
-  group: ci-${{ github.ref }}
+  # github.workflow keeps the nightly-repeat passes (called workflow) out of the push group.
+  group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
