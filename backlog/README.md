@@ -8,7 +8,7 @@ Konventionen: [README-KONVENTION.md](README-KONVENTION.md).
 ## Meilensteine
 
 * ☑ **[M-1](M-1-first-release.md)** 0.1.0 — first release of the template — noch keine Aufgaben
-* ☐ **[M-2](M-2-review-and-extras.md)** 0.2.0 — acceptance by the programme and extras for literature reviews — 1/6 erledigt
+* ☐ **[M-2](M-2-review-and-extras.md)** 0.2.0 — acceptance by the programme and extras for literature reviews — 1/7 erledigt
 
 ## Aufgaben
 
@@ -18,6 +18,7 @@ Konventionen: [README-KONVENTION.md](README-KONVENTION.md).
 * ☐ **[T-4](T-4-project-page.md)** Project page with example PDF and imprint · M-2
 * ☐ **[T-5](T-5-sparse-page-check.md)** Report pages of the main text that are mostly empty · M-2
 * ☑ **[T-6](T-6-local-install-and-agents.md)** Local installation guide, AGENTS.md and an AI prompt · M-2
+* ☐ **[T-7](T-7-make-scripts-check-thesis-sh-portable-to-macos-no.md)** Make scripts/check-thesis.sh portable to macOS (no grep -P) · M-2
 
 ## Entscheidungen (ADR)
 
