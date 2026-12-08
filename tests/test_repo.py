@@ -41,6 +41,8 @@ REQUIRED = [
     "tests/_kit/hygiene.py", "tests/_kit/backlog.py", "tests/_kit/manifest.py",
     "scripts/_backlog.py", "backlog/README-KONVENTION.md", "tests/run_all.py", "tests/test_repo.py",
     "docs/logo.png", "CHEATSHEET.md", "i18n/CHEATSHEET.de.md",
+    "docs/local-install.md", "i18n/local-install.de.md", "AGENTS.md", "CLAUDE.md",
+    ".github/release_files", ".github/workflows/nightly-repeat.yml",
 ]
 missing = hygiene.pruefe_pflichtdateien(str(ROOT), REQUIRED)
 r.check(f"required files present ({len(REQUIRED)})", not missing, " | ".join(missing))
@@ -54,7 +56,10 @@ adressen = hygiene.pruefe_adressen(str(ROOT), FILES, POLICY, zusaetzliche_hosts=
     r"keepachangelog\.com", r"semver\.org", r"(www\.)?contributor-covenant\.org",
     r"img\.shields\.io",
     # tools named in the quick start for students
-    r"(www\.)?overleaf\.com", r"miktex\.org", r"(www\.)?tug\.org", r"(www\.)?texstudio\.org"])
+    r"(www\.)?overleaf\.com", r"miktex\.org", r"(www\.)?tug\.org", r"(www\.)?texstudio\.org",
+    # local installation guide: official downloads and documentation
+    r"mirror\.ctan\.org", r"strawberryperl\.com", r"code\.visualstudio\.com",
+    r"(www\.)?zotero\.org", r"retorque\.re", r"git-scm\.com"])
 r.check("only neutral example addresses", not adressen, " | ".join(sorted(set(adressen))[:4]))
 blank = hygiene.pruefe_blanke_adressen(str(ROOT), FILES, POLICY,
                                        grundstock=["keepachangelog.com", "semver.org",
@@ -62,7 +67,9 @@ blank = hygiene.pruefe_blanke_adressen(str(ROOT), FILES, POLICY,
                                                    # named by the kit's Python matrix source
                                                    "python.org", "devguide.python.org",
                                                    # quick start: where students write the thesis
-                                                   "overleaf.com"])
+                                                   "overleaf.com",
+                                                   # local installation guide: download pages
+                                                   "tug.org", "texstudio.org"])
 r.check("no foreign host names without scheme", not blank, " | ".join(sorted(set(blank))[:4]))
 
 # ---- Version: the class and the CHANGELOG name the same SemVer version
@@ -90,8 +97,10 @@ r.check("no self-hosted runner (public repository)", not selfhosted, " | ".join(
 kategorien = hygiene.pruefe_changelog_kategorien(str(ROOT), POLICY)
 r.check("CHANGELOG uses valid categories", not kategorien, " | ".join(kategorien[:2]))
 uebersetzung = hygiene.pruefe_uebersetzungs_struktur(str(ROOT), [("README.md", "i18n/README.de.md"),
-                                                                 ("CHEATSHEET.md", "i18n/CHEATSHEET.de.md")])
-r.check("i18n/README.de.md follows the structure of README.md", not uebersetzung,
+                                                                 ("CHEATSHEET.md", "i18n/CHEATSHEET.de.md"),
+                                                                 ("docs/local-install.md",
+                                                                  "i18n/local-install.de.md")])
+r.check("German translations follow the structure of the originals", not uebersetzung,
         " | ".join(uebersetzung[:2]))
 _cip = hygiene.pruefe_kein_abbruch_auf_default_branch(str(ROOT), FILES)
 r.check("no unconditional cancel-in-progress on main", not _cip, " | ".join(_cip[:3]))

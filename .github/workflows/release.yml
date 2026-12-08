@@ -46,11 +46,15 @@ jobs:
           cp build/thesis.pdf "dist/fhs-pth-thesis-$TAG-example.pdf"
           cp build/abstract.pdf "dist/fhs-pth-thesis-$TAG-abstract.pdf"
           # No folder inside the ZIP: Overleaf ("Upload Project") expects thesis.tex at the top.
-          git archive --format=zip -o "dist/fhs-pth-thesis-$TAG.zip" HEAD \
-            fhs-pth-thesis.cls thesis.tex abstract.tex metadata.tex abbreviations.tex references.bib \
-            latexmkrc chapters frontmatter appendix assets figures scripts/check-thesis.sh LICENSE \
-            README.md i18n/README.de.md CHEATSHEET.md i18n/CHEATSHEET.de.md templates \
-            tools/example_figures.py
+          # The file list is .github/release_files (checked by tests/test_docs.py).
+          mapfile -t files < <(grep -v -e '^#' -e '^$' .github/release_files)
+          git archive --format=zip -o "dist/fhs-pth-thesis-$TAG.zip" HEAD "${files[@]}"
+          # The ZIP is for students: the AI instructions must be in it.
+          # (A file list first, not a pipe into grep -q: that can end the pipe early.)
+          unzip -Z1 "dist/fhs-pth-thesis-$TAG.zip" > zip-content.txt
+          grep -qx 'AGENTS.md' zip-content.txt
+          grep -qx 'CLAUDE.md' zip-content.txt
+          rm zip-content.txt
           # Same ZIP under a fixed name: the README links to releases/latest/download/fhs-pth-thesis.zip
           cp "dist/fhs-pth-thesis-$TAG.zip" dist/fhs-pth-thesis.zip
           cd dist && sha256sum * > SHA256SUMS
