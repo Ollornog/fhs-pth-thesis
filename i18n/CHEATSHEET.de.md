@@ -222,7 +222,7 @@ Abbildung~\ref{fig:prisma} zeigt die Studienauswahl.
 | `Citation … undefined` | Nochmal kompilieren; bleibt es, siehe Zeile davor |
 | Viel leerer Platz unten auf einer Seite | Tabelle oder Abbildung passte nicht mehr; siehe „Text zwischen Tabellen und Abbildungen“ |
 
-Hilft nichts davon: Schreib an [www@ollornog.de](mailto:www@ollornog.de).
+Hilft nichts davon: Schreib an [mail@ollornog.de](mailto:mail@ollornog.de).
 
 <br /><br />
 <p align="right"><img src="../docs/logo.png" alt="fhs-pth-thesis" width="60" height="60"></p>
