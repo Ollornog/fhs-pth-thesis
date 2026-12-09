@@ -39,7 +39,7 @@ Overleaf-Lizenz hat, oder auf dem eigenen Rechner weiterarbeiten (nächster Absc
 
 Die Wortzahl steht in Overleaf unter **Logs and output files**: nach `words of running text` suchen.
 
-**Probleme oder Fragen?** Schreib an [www@ollornog.de](mailto:www@ollornog.de) oder lege ein
+**Probleme oder Fragen?** Schreib an [mail@ollornog.de](mailto:mail@ollornog.de) oder lege ein
 [Issue](https://github.com/Ollornog/fhs-pth-thesis/issues) an.
 
 ## Auf dem eigenen Rechner

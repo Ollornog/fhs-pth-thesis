@@ -221,7 +221,7 @@ Abbildung~\ref{fig:prisma} zeigt die Studienauswahl.
 | `Citation … undefined` | compile again; if it stays, see the row above |
 | Much empty space at the bottom of a page | a table or figure no longer fitted; see "Text between tables and figures" |
 
-If none of this helps: write to [www@ollornog.de](mailto:www@ollornog.de).
+If none of this helps: write to [mail@ollornog.de](mailto:mail@ollornog.de).
 
 <br /><br />
 <p align="right"><img src="docs/logo.png" alt="fhs-pth-thesis" width="60" height="60"></p>

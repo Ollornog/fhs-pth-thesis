@@ -39,7 +39,7 @@ or continue on your own computer (next section).
 
 The word count is in Overleaf under **Logs and output files**: search for `words of running text`.
 
-**Problems or questions?** Write to [www@ollornog.de](mailto:www@ollornog.de) or open an
+**Problems or questions?** Write to [mail@ollornog.de](mailto:mail@ollornog.de) or open an
 [issue](https://github.com/Ollornog/fhs-pth-thesis/issues).
 
 ## On your own computer
