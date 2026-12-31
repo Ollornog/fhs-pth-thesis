@@ -1,7 +1,7 @@
 ---
 type: Task
 title: Make scripts/check-thesis.sh portable to macOS (no grep -P)
-status: offen
+status: erledigt
 id: T-7
 milestone: M-2
 created: '2026-12-08'
