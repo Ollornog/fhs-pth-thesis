@@ -6,6 +6,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- `scripts/check-thesis.sh` runs on macOS (bash 3.2, BSD grep/sed/paste): no `grep -P`, no `mapfile`,
+  no `\s`/`\K`; the gender check, which used a lookahead, is a plain extended expression.
+  The table-font check no longer misses decimal sizes such as 7.5 pt in a German locale.
+  `tests/test_check_thesis.py` scans for GNU-only constructs and compares the report with
+  BusyBox tools against the GNU one on a synthetic thesis (T-7).
+
 ### Changed
 - Contact address in README and CHEATSHEET (en/de) is now `mail@ollornog.de`.
 
