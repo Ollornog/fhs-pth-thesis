@@ -61,6 +61,8 @@
 \RequirePackage{longtable}
 \RequirePackage{multirow}
 \RequirePackage{afterpage}
+\RequirePackage{tikz}  % PRISMA flow diagram (appendix/d-prisma-flow.tex)
+\usetikzlibrary{positioning,fit,arrows.meta,calc}
 \RequirePackage{float}
 \RequirePackage{needspace}
 \RequirePackage{enumitem}

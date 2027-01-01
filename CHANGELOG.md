@@ -6,6 +6,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- `appendix/d-prisma-flow.tex`: PRISMA 2020 flow diagram (new reviews, databases and registers only)
+  as a TikZ pattern in the appendix of the example, boxes and order as in the template of Page et
+  al. (2021, CC BY 4.0), German labels (own translation, no official German version), black and
+  white, 10 pt. The numbers are macros (`\prismaDatabases` … `\prismaIncludedReports`) at the top
+  of the file. The class loads `tikz` (libraries `positioning`, `fit`, `arrows.meta`, `calc`);
+  TeX Live package `pgf` added to `.github/tl_packages` and the installation guides.
+- `tests/test_template.py`: the pattern shows all boxes, stays inside the text area and is in the
+  list of figures.
+
 ### Fixed
 - `scripts/check-thesis.sh` runs on macOS (bash 3.2, BSD grep/sed/paste): no `grep -P`, no `mapfile`,
   no `\s`/`\K`; the gender check, which used a lookahead, is a plain extended expression.

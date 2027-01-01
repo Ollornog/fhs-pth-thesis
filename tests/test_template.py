@@ -93,7 +93,7 @@ with tempfile.TemporaryDirectory() as tmp:
     r.check("no missing glyphs", "Missing character" not in log)
     r.check("outside a clone the output stays next to thesis.tex (Overleaf)",
             (work / "thesis.pdf").exists() and not (work / "build").exists())
-    r.check("thesis has 15 pages", pdf.exists() and page_count(pdf) == 15,
+    r.check("thesis has 16 pages", pdf.exists() and page_count(pdf) == 16,
             str(page_count(pdf)) if pdf.exists() else "no PDF")
     r.check("abstract PDF has 2 pages (one per language, LF 5.1)",
             page_count(build_dir / "abstract.pdf") == 2)
@@ -170,6 +170,21 @@ with tempfile.TemporaryDirectory() as tmp:
             any(w[4] == "A" and w[1] > 520 for w in p12) and any(w[4] == "2" and w[1] > 520 for w in p12))
     w11, h11 = page_size(pdf, find_page(pdf, "Anhang"))
     r.check("appendix starts in portrait", near(w11, 595.28, 1))
+
+    # PRISMA 2020 flow diagram (TikZ pattern, appendix D): boxes with the template wording, inside the text area
+    pr = find_page(pdf, "PRISMA-Flussdiagramm als TikZ-Muster")
+    pr_words = pdftext_bbox(pdf, pr)
+    pr_text = page_text(pdf, pr)
+    r.check("PRISMA TikZ pattern shows all boxes of the template",
+            all(t in pr_text for t in ["Identifikation", "Screening", "Eingeschlossen", "Identifizierte Datensätze",
+                                       "Gescreente Datensätze", "Zum Abruf gesuchte Berichte",
+                                       "Nicht abrufbare Berichte", "Auf Eignung beurteilte Berichte",
+                                       "Ausgeschlossene Berichte", "eingeschlossene Studien"]))
+    r.check("PRISMA TikZ pattern stays inside the text area",
+            all(w[0] >= 84 and w[2] <= 525.5 for w in pr_words if w[1] < 780),
+            str([w[4] for w in pr_words if w[2] > 525.5][:3]))
+    r.check("PRISMA TikZ pattern is in the list of figures", "PRISMA 2020" in lof and "Abbildung 3" in
+            page_text(pdf, find_page(pdf, "Abbildungsverzeichnis")))
 
     # Statutory declaration: wording of the examination regulations 6.4
     p2 = " ".join(w[4] for w in pdftext_bbox(pdf, 2))

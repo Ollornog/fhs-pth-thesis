@@ -1,0 +1,109 @@
+\section{PRISMA-Flussdiagramm als TikZ-Muster}\label{app:prisma}
+% Literature review: PRISMA 2020 flow diagram drawn in LaTeX (TikZ), no picture program needed.
+% Model: "PRISMA 2020 flow diagram for new systematic reviews which included searches of
+% databases and registers only" (Page MJ, et al. BMJ 2021;372:n71, doi:10.1136/bmj.n71;
+% template from https://www.prisma-statement.org/prisma-2020-flow-diagram, v2, CC BY 4.0).
+% Boxes and their order follow the template; "Records" are Datensätze, "Reports" are Berichte.
+% The German wording is our own translation (no official German version of the diagram exists);
+% the wording of the English template is in the English original. Adaptation of the template
+% (layout redrawn in TikZ, German labels): name it in the caption and cite Page et al. (2021).
+% Search in other ways as well (websites, citation searching): use the template "... and other
+% methods" of prisma-statement.org and add its second column in the same style.
+%
+% Numbers: set the macros below once; the diagram and the running text use them, so that they
+% always agree. Every number stays "…" until you replace it. Reasons for the exclusion of full
+% texts: change the wording of \prismaReasonOne ... \prismaReasonThree and their numbers, add or
+% delete lines in the box "Ausgeschlossene Berichte". Needs the TeX Live package pgf (tikz).
+% Own figure rules (Word template): 10 pt, black and white, shaded areas instead of colour.
+\newcommand*\prismaDatabases{…}        % records identified from databases
+\newcommand*\prismaRegisters{…}        % records identified from registers
+\newcommand*\prismaDuplicates{…}       % duplicate records removed
+\newcommand*\prismaAutomation{…}       % records marked as ineligible by automation tools
+\newcommand*\prismaOtherRemoved{…}     % records removed for other reasons
+\newcommand*\prismaScreened{…}         % records screened
+\newcommand*\prismaExcludedScreening{…}% records excluded after screening
+\newcommand*\prismaSought{…}           % reports sought for retrieval
+\newcommand*\prismaNotRetrieved{…}     % reports not retrieved
+\newcommand*\prismaAssessed{…}         % reports assessed for eligibility
+\newcommand*\prismaReasonOne{Grund 1}  \newcommand*\prismaReasonOneN{…}
+\newcommand*\prismaReasonTwo{Grund 2}  \newcommand*\prismaReasonTwoN{…}
+\newcommand*\prismaReasonThree{Grund 3}\newcommand*\prismaReasonThreeN{…}
+\newcommand*\prismaIncludedStudies{…}  % studies included in the review
+\newcommand*\prismaIncludedReports{…}  % reports of the included studies
+
+Abbildung~\ref{fig:prisma-tikz} zeigt die Studienauswahl als Muster in \LaTeX{}: Die Zahlen stehen
+als Makros am Anfang dieser Datei, im Text lassen sie sich mit denselben Makros nennen
+(\prismaDatabases{} Treffer in Datenbanken, \prismaIncludedStudies{} eingeschlossene Studien).
+
+\begin{figure}
+  \centering
+  \begin{tikzpicture}[
+      font=\linespread{1}\fontsize{10}{11.5}\selectfont,
+      box/.style={draw, rectangle, line width=0.6pt, inner sep=5pt, align=left},
+      left box/.style={box, text width=5.3cm, align=center},
+      row a/.style={minimum height=3.3cm}, row b/.style={minimum height=1.5cm},
+      row c/.style={minimum height=2.9cm},
+      right box/.style={box, text width=6.6cm, anchor=west},
+      arr/.style={-{Latex[length=2.4mm, width=2mm]}, line width=0.6pt},
+      node distance=0.55cm,
+    ]
+    % left column: the path of the records, right column: what was removed
+    \node[left box, row a] (identified) at (0,0) {%
+      \textbf{Identifizierte Datensätze aus*:}\\
+      Datenbanken (n\,=\,\prismaDatabases)\\
+      Registern (n\,=\,\prismaRegisters)};
+    \node[left box, row b, below=of identified] (screened) {%
+      \textbf{Gescreente Datensätze}\\(n\,=\,\prismaScreened)};
+    \node[left box, row b, below=of screened] (sought) {%
+      \textbf{Zum Abruf gesuchte Berichte}\\(n\,=\,\prismaSought)};
+    \node[left box, row c, below=of sought] (assessed) {%
+      \textbf{Auf Eignung beurteilte Berichte}\\(n\,=\,\prismaAssessed)};
+    \node[left box, below=of assessed] (included) {%
+      \textbf{In den Review eingeschlossene Studien}\\(n\,=\,\prismaIncludedStudies)\\[2pt]
+      \textbf{Berichte der eingeschlossenen Studien}\\(n\,=\,\prismaIncludedReports)};
+
+    \node[right box, row a] (removed) at ([xshift=1.0cm]identified.east) {%
+      \textbf{Vor dem Screening entfernt:}\\
+      Duplikate entfernt (n\,=\,\prismaDuplicates)\\
+      Von Automatisierungswerkzeugen als nicht geeignet markiert (n\,=\,\prismaAutomation)\\
+      Aus anderen Gründen entfernt (n\,=\,\prismaOtherRemoved)};
+    \node[right box, row b] (excluded) at ([xshift=1.0cm]screened.east) {%
+      \textbf{Ausgeschlossene Datensätze**}\\(n\,=\,\prismaExcludedScreening)};
+    \node[right box, row b] (notretrieved) at ([xshift=1.0cm]sought.east) {%
+      \textbf{Nicht abrufbare Berichte}\\(n\,=\,\prismaNotRetrieved)};
+    \node[right box, row c] (reasons) at ([xshift=1.0cm]assessed.east) {%
+      \textbf{Ausgeschlossene Berichte:}\\
+      \prismaReasonOne{} (n\,=\,\prismaReasonOneN)\\
+      \prismaReasonTwo{} (n\,=\,\prismaReasonTwoN)\\
+      \prismaReasonThree{} (n\,=\,\prismaReasonThreeN)\\
+      usw.};
+
+    \foreach \a/\b in {identified/screened, screened/sought, sought/assessed, assessed/included}
+      \draw[arr] (\a.south) -- (\b.north);
+    \foreach \a/\b in {identified/removed, screened/excluded, sought/notretrieved,
+                       assessed/reasons}
+      \draw[arr] (\a.east) -- (\b.west |- \a.east);
+
+    % phases on the left: shaded bars with rotated labels (tallest box of the row decides)
+    \foreach \t/\b/\label in {removed/removed/Identifikation, excluded/reasons/Screening,
+                               included/included/Eingeschlossen} {
+      \path[draw, line width=0.6pt, fill=black!12]
+        ([xshift=-1.15cm]identified.west |- \t.north) coordinate (tl)
+        rectangle ([xshift=-0.3cm]identified.west |- \b.south) coordinate (br);
+      \node[rotate=90] at ($(tl)!0.5!(br)$) {\textbf{\label}};
+    }
+
+    % notes of the PRISMA template (* and **), translated
+    \node[anchor=north west, text width=14.3cm, align=left, inner sep=0pt,
+           font=\linespread{1}\fontsize{9}{10.35}\selectfont]
+      at ([yshift=-0.4cm, xshift=-1.15cm]included.south west) {%
+      *\,Wenn möglich, die Zahl der Datensätze je durchsuchter Datenbank bzw. je durchsuchtem
+      Register angeben (statt der Summe über alle).\\
+      \textasteriskcentered\textasteriskcentered\,Wurden Automatisierungswerkzeuge eingesetzt, angeben, wie viele Datensätze von
+      Menschen und wie viele von den Werkzeugen ausgeschlossen wurden.};
+  \end{tikzpicture}
+  \caption{Studienauswahl nach PRISMA 2020 (eigene Darstellung in Anlehnung an \textcite{mustermann_2024})}
+  \label{fig:prisma-tikz}
+\end{figure}
+
+Platzhaltertext zur Erläuterung der Abbildung.
