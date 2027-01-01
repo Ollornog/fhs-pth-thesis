@@ -173,6 +173,9 @@ abbreviations in the .bib file with braces, e.g. `title = {Heat training before 
   numbers for the PRISMA diagram, title/abstract screening, full texts).
 - `tools/example_figures.py`: draws the example figures (bar chart, PRISMA 2020) in black and white,
   15.5 cm wide, Arial 10 pt; a model for own figures (Python with Pillow).
+- `appendix/d-prisma-flow.tex`: the PRISMA 2020 flow diagram (databases and registers) as a TikZ
+  pattern, in German; the numbers are macros (`\prismaDatabases`, `\prismaScreened`, …) at the top
+  of the file. Template: Page et al. (2021), CC BY 4.0, see the comment in the file.
 - A tidy submission folder:
 
 ```text

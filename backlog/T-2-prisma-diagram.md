@@ -2,7 +2,7 @@
 id: T-2
 type: Task
 title: PRISMA 2020 flow diagram as a LaTeX pattern
-status: offen
+status: erledigt
 milestone: M-2
 points: 5
 tags: [feature]

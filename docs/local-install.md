@@ -91,7 +91,7 @@ Then install the packages of the template:
 tlmgr install collection-luatex collection-langgerman koma-script biblatex biblatex-apa biber \
   csquotes fontspec arimo microtype caption geometry tabularx booktabs xcolor hyperref latexmk \
   enumitem etoolbox float longtable tools graphics graphics-def multirow acro translations \
-  l3packages l3kernel hyphen-german babel-german selnolig newunicodechar needspace
+  l3packages l3kernel hyphen-german babel-german selnolig newunicodechar needspace pgf
 ```
 <!-- tl-packages: end -->
 

@@ -176,6 +176,9 @@ der .bib-Datei in Klammern schützen, z. B. `title = {Heat training before the {
   Zahlen für das PRISMA-Diagramm, Screening nach Titel und Abstract, Volltexte).
 - `tools/example_figures.py`: zeichnet die Beispielabbildungen (Balkendiagramm, PRISMA 2020) in
   Schwarz-Weiß, 15,5 cm breit, Arial 10 pt; Vorbild für eigene Abbildungen (Python mit Pillow).
+- `appendix/d-prisma-flow.tex`: das PRISMA-2020-Flussdiagramm (Datenbanken und Register) als TikZ-Muster
+  auf Deutsch; die Zahlen sind Makros (`\prismaDatabases`, `\prismaScreened`, …) am Anfang der Datei.
+  Vorlage: Page et al. (2021), CC BY 4.0, siehe Kommentar in der Datei.
 - Ein aufgeräumter Abgabeordner:
 
 ```text
